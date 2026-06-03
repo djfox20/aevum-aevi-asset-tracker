@@ -1,2 +1,4 @@
+public/*.html linguist-detectable=false
+public/*.css linguist-detectable=false
 public/**/*.html linguist-detectable=false
 public/**/*.css linguist-detectable=false
