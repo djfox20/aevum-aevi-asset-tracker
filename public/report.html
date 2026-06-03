@@ -1,0 +1,1055 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#e11f23">
+  <title>Report · Aevum Aevi</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --bg:      #0d0d0f;
+      --surface: #17171b;
+      --border:  #2e2e38;
+      --text:    #f0f0f5;
+      --muted:   #78788c;
+      --green:   #34d399;
+      --orange:  #fb923c;
+      --red:     #f87171;
+      --blue:    #60a5fa;
+      --primary: #e11f23;
+      --radius:  14px;
+    }
+
+    html, body {
+      min-height: 100%;
+      background: var(--bg);
+      color: var(--text);
+      font-family: 'Outfit', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* ── Brand accent bar ─────────────────────────────────── */
+    .brand-bar {
+      height: 4px;
+      background: var(--primary);
+    }
+
+    /* ── Layout ───────────────────────────────────────────── */
+    .page {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 40px 24px 64px;
+    }
+
+    /* ── Header ───────────────────────────────────────────── */
+    header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      padding: 20px 24px;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 0;
+    }
+
+    .header-left { display: flex; align-items: center; gap: 22px; min-width: 0; }
+
+    .wordmark {
+      font-size: 15px;
+      font-weight: 700;
+      letter-spacing: 0.02em;
+      color: var(--text);
+      white-space: nowrap;
+      display: flex;
+      align-items: center;
+      gap: 9px;
+    }
+
+    .wordmark-mark {
+      width: 26px;
+      height: 26px;
+      background: var(--primary);
+      border-radius: 7px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    nav { display: flex; gap: 2px; }
+
+    .nav-link {
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--muted);
+      text-decoration: none;
+      padding: 6px 11px;
+      border-radius: 8px;
+      transition: color 0.15s, background 0.15s;
+    }
+
+    .nav-link:hover  { color: var(--text); background: rgba(255,255,255,0.06); }
+    .nav-link.active { color: var(--text); background: rgba(255,255,255,0.08); font-weight: 600; box-shadow: inset 0 -2px 0 var(--primary); }
+
+    /* ── Section count badge (shared with dashboard style) ── */
+    .section-count {
+      display: inline-flex;
+      align-items: center;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 100px;
+      white-space: nowrap;
+      border: 1px solid transparent;
+    }
+
+    .neutral-count {
+      background: rgba(255, 255, 255, 0.05);
+      color: var(--muted);
+      border-color: var(--border);
+    }
+
+    /* ── Sections ─────────────────────────────────────────── */
+    .section { margin-bottom: 48px; }
+
+    .section-header {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+
+    .section-header-left {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      min-width: 0;
+    }
+
+    .section-title-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .section-title {
+      font-size: 15px;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+
+    .section-sub {
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    .section-actions {
+      display: flex;
+      gap: 6px;
+      flex-shrink: 0;
+      align-items: flex-start;
+    }
+
+    /* ── Action buttons (CSV / Print) ─────────────────────── */
+    .btn-action {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--muted);
+      background: none;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 6px 12px;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: color 0.15s, border-color 0.15s, background 0.15s;
+      font-family: inherit;
+    }
+
+    .btn-action:hover { color: var(--text); border-color: var(--muted); background: rgba(255,255,255,0.04); }
+
+    /* ── Table ────────────────────────────────────────────── */
+    .table-wrap {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow-x: auto;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      white-space: nowrap;
+      font-size: 14px;
+    }
+
+    thead th {
+      padding: 12px 20px;
+      text-align: left;
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--muted);
+      border-bottom: 1px solid var(--border);
+      position: sticky;
+      top: 0;
+      background: var(--surface);
+      z-index: 1;
+    }
+
+    thead th.num { text-align: right; }
+
+    tbody tr { border-bottom: 1px solid var(--border); }
+    tbody tr:last-child { border-bottom: none; }
+    tbody tr:hover { background: rgba(255,255,255,0.02); }
+
+    /* Overdue row */
+    tbody tr.row-overdue { background: rgba(248, 113, 113, 0.05); }
+    tbody tr.row-overdue:hover { background: rgba(248, 113, 113, 0.09); }
+    tbody tr.row-overdue td:first-child {
+      border-left: 3px solid var(--red);
+      padding-left: 17px;
+    }
+
+    td { padding: 15px 20px; vertical-align: middle; }
+
+    td.num {
+      text-align: right;
+      font-variant-numeric: tabular-nums;
+      color: var(--text);
+    }
+
+    .cell-primary   { font-weight: 600; }
+    .cell-type      { font-size: 12px; color: var(--muted); margin-top: 2px; }
+    .cell-secondary { font-size: 11px; color: var(--muted); margin-top: 2px; font-family: 'SF Mono','Fira Code',monospace; opacity: 0.7; }
+    .cell-muted     { color: var(--muted); }
+
+    /* ── Badges ───────────────────────────────────────────── */
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 3px 9px;
+      border-radius: 100px;
+      font-size: 11px;
+      font-weight: 600;
+    }
+
+    .badge-dot { width: 5px; height: 5px; border-radius: 50%; flex-shrink: 0; }
+
+    .badge-overdue  { background: rgba(248,113,113,0.12); color: var(--red);   }
+    .badge-overdue .badge-dot { background: var(--red); box-shadow: 0 0 5px var(--red); }
+
+    .badge-available { background: rgba(52,211,153,0.1);  color: var(--green); }
+    .badge-available .badge-dot { background: var(--green); }
+
+    .badge-out { background: rgba(251,146,60,0.1); color: var(--orange); }
+    .badge-out .badge-dot { background: var(--orange); }
+
+    /* Overdue person indicator */
+    .overdue-flag {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--red);
+      margin-left: 8px;
+    }
+
+    /* ── Skeleton loading ─────────────────────────────────── */
+    .skeleton-line {
+      border-radius: 5px;
+      display: block;
+      background: linear-gradient(
+        90deg,
+        var(--border) 0%,
+        rgba(255, 255, 255, 0.07) 50%,
+        var(--border) 100%
+      );
+      background-size: 300% 100%;
+      animation: shimmer 1.8s ease-in-out infinite;
+    }
+
+    @keyframes shimmer {
+      0%   { background-position: 100% 0; }
+      100% { background-position: -100% 0; }
+    }
+
+    .skel-row td { padding: 13px 20px; vertical-align: middle; }
+
+    /* ── Empty / loading states ───────────────────────────── */
+    .table-state {
+      padding: 48px 24px;
+      text-align: center;
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    .spinner {
+      display: inline-block;
+      width: 20px; height: 20px;
+      border: 2px solid var(--border);
+      border-top-color: var(--blue);
+      border-radius: 50%;
+      animation: spin 0.7s linear infinite;
+      margin-bottom: 10px;
+    }
+
+    @keyframes spin { to { transform: rotate(360deg); } }
+
+    /* ── Manager nav pill + dropdown ──────────────────────── */
+    #manager-nav { position: relative; flex-shrink: 0; }
+
+    .mgr-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--muted);
+      background: none;
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      padding: 6px 11px;
+      cursor: pointer;
+      text-decoration: none;
+      white-space: nowrap;
+      transition: color 0.15s, border-color 0.15s, background 0.15s;
+    }
+    .mgr-pill:hover,
+    .mgr-pill-active { color: var(--text); border-color: #3e3e50; }
+
+    .mgr-menu {
+      position: absolute;
+      top: calc(100% + 10px);
+      right: 0;
+      background: #1c1c22;
+      border: 1px solid rgba(255,255,255,0.07);
+      border-radius: 14px;
+      padding: 6px;
+      min-width: 242px;
+      z-index: 50;
+      box-shadow: 0 16px 48px rgba(0,0,0,0.55), 0 0 0 1px rgba(255,255,255,0.03);
+      opacity: 0;
+      pointer-events: none;
+      transform: translateY(-6px) scale(0.97);
+      transform-origin: top right;
+      transition: opacity 0.15s ease, transform 0.15s ease;
+    }
+    .mgr-menu.mgr-open { opacity: 1; pointer-events: auto; transform: translateY(0) scale(1); }
+
+    .mgr-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 8px 10px 9px;
+      border-bottom: 1px solid rgba(255,255,255,0.06);
+      margin-bottom: 4px;
+    }
+    .mgr-header-label {
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.11em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+    .mgr-header-status {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 10px;
+      font-weight: 600;
+      color: var(--green);
+    }
+    .mgr-status-dot {
+      width: 5px;
+      height: 5px;
+      border-radius: 50%;
+      background: var(--green);
+      box-shadow: 0 0 6px var(--green);
+    }
+
+    .mgr-item {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      width: 100%;
+      padding: 7px 8px;
+      color: var(--text);
+      text-decoration: none;
+      border: none;
+      background: none;
+      border-radius: 9px;
+      cursor: pointer;
+      text-align: left;
+      font-family: inherit;
+      transition: background 0.1s;
+    }
+    .mgr-item:hover { background: rgba(255,255,255,0.06); }
+    .mgr-item-active {
+      background: rgba(225,31,35,0.07);
+      box-shadow: inset 3px 0 0 var(--primary);
+    }
+    .mgr-item-active:hover { background: rgba(225,31,35,0.10); }
+
+    .mgr-item-icon {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 30px;
+      height: 30px;
+      border-radius: 7px;
+      background: rgba(255,255,255,0.05);
+      border: 1px solid rgba(255,255,255,0.08);
+      flex-shrink: 0;
+      color: var(--muted);
+      transition: background 0.1s, border-color 0.1s, color 0.1s;
+    }
+    .mgr-item:hover .mgr-item-icon {
+      background: rgba(255,255,255,0.09);
+      border-color: rgba(255,255,255,0.14);
+      color: var(--text);
+    }
+    .mgr-item-active .mgr-item-icon {
+      background: rgba(225,31,35,0.14);
+      border-color: rgba(225,31,35,0.24);
+      color: var(--primary);
+    }
+
+    .mgr-item-body {
+      display: flex;
+      flex-direction: column;
+      gap: 1px;
+      min-width: 0;
+      flex: 1;
+    }
+    .mgr-item-label { font-weight: 600; font-size: 13px; }
+    .mgr-item-desc  { font-size: 11px; color: var(--muted); }
+    .mgr-divider    { height: 1px; background: rgba(255,255,255,0.06); margin: 4px 0; }
+
+    .mgr-lock-btn .mgr-item-icon {
+      background: rgba(248,113,113,0.07);
+      border-color: rgba(248,113,113,0.14);
+      color: var(--red);
+    }
+    .mgr-lock-btn:hover { background: rgba(248,113,113,0.06); }
+    .mgr-lock-btn:hover .mgr-item-icon {
+      background: rgba(248,113,113,0.14);
+      border-color: rgba(248,113,113,0.28);
+      color: var(--red);
+    }
+
+    @keyframes mgr-item-in {
+      from { opacity: 0; transform: translateY(5px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+    .mgr-menu.mgr-open .mgr-item {
+      animation: mgr-item-in 0.22s ease both;
+      animation-delay: var(--mgr-delay, 0s);
+    }
+
+    /* ── Report search input ─────────────────────────────── */
+    .report-search-wrap { margin-bottom: 32px; }
+
+    .report-search {
+      width: 100%;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      color: var(--text);
+      font-size: 14px;
+      font-family: inherit;
+      padding: 12px 16px;
+      outline: none;
+      transition: border-color 0.15s, box-shadow 0.15s;
+    }
+    .report-search::placeholder { color: var(--muted); }
+    .report-search:focus {
+      border-color: var(--blue);
+      box-shadow: 0 0 0 3px rgba(96,165,250,0.12);
+    }
+
+    /* ── Sortable column headers ──────────────────────────── */
+    thead th.sortable {
+      cursor: pointer;
+      user-select: none;
+      white-space: nowrap;
+    }
+
+    thead th.sortable:hover { color: var(--text); }
+
+    .sort-arrow {
+      display: inline-block;
+      margin-left: 4px;
+      opacity: 0.35;
+      font-size: 10px;
+      vertical-align: middle;
+    }
+
+    thead th.sort-asc .sort-arrow,
+    thead th.sort-desc .sort-arrow {
+      opacity: 1;
+      color: var(--blue);
+    }
+
+    /* ── Mobile breakpoint ─────────────────────────────────── */
+    @media (max-width: 768px) {
+      .section-title { font-size: 13px; }
+      .section-sub   { font-size: 11px; }
+
+      table { font-size: 13px; }
+      td    { padding: 11px 12px; }
+      thead th { padding: 10px 12px; font-size: 10px; }
+
+      .col-avg-duration { display: none; }
+    }
+
+    /* ── Print header (hidden on screen) ─────────────────── */
+    .print-header {
+      display: none;
+      font-size: 13px;
+      color: #444;
+      margin-bottom: 18px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid #ccc;
+    }
+
+    /* ── Print styles ─────────────────────────────────────── */
+    @media print {
+      @page { margin: 20mm; }
+
+      body { background: #fff !important; color: #000 !important; }
+
+      .page { max-width: 100%; padding: 0; }
+
+      .brand-bar, nav, #manager-nav, .mgr-pill, .section-actions { display: none !important; }
+
+      .print-header { display: block !important; }
+
+      header { border-color: #ccc; }
+      .wordmark { color: #000; }
+      .wordmark-mark { display: none; }
+
+      .table-wrap {
+        background: #fff;
+        border: 1px solid #ccc;
+        border-radius: 0;
+      }
+
+      table { white-space: normal; }
+
+      thead th {
+        color: #444;
+        border-bottom: 1px solid #ccc;
+      }
+
+      tbody tr { border-bottom: 1px solid #eee; }
+      tbody tr:hover { background: none; }
+
+      tbody tr.row-overdue { background: rgba(248,113,113,0.07) !important; }
+
+      tbody tr.row-overdue td:first-child {
+        border-left: 3px solid #f87171;
+        padding-left: 17px;
+      }
+
+      td { color: #000; }
+      .cell-type, .cell-secondary, .cell-muted { color: #666; }
+
+      .badge-available { background: rgba(0,150,80,0.1); color: #005a2b; }
+      .badge-out       { background: rgba(180,90,0,0.1); color: #7a3800; }
+      .badge-overdue   { background: rgba(200,0,0,0.1);  color: #a00000; }
+
+      .section { page-break-inside: avoid; margin-bottom: 28px; }
+      tr { page-break-inside: avoid; }
+
+      body.printing-assets .section-people { display: none !important; }
+      body.printing-people .section-assets { display: none !important; }
+    }
+  </style>
+  <link rel="stylesheet" href="/site-theme.css">
+</head>
+<body>
+  <div class="brand-bar"></div>
+  <header>
+    <div class="header-left">
+      <div class="wordmark">
+        <div class="wordmark-mark">
+          <svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="white" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="1.5" y="5" width="11" height="7.5" rx="1.5"/>
+            <path d="M4.5 5V3.5a2.5 2.5 0 0 1 5 0V5"/>
+          </svg>
+        </div>
+        Aevum Aevi
+      </div>
+      <nav>
+        <a href="/dashboard" class="nav-link">Dashboard</a>
+        <a href="/activity"  class="nav-link">Activity</a>
+        <a href="/report"    class="nav-link active">Report</a>
+      </nav>
+    </div>
+    <div id="manager-nav"></div>
+  </header>
+  <div class="page">
+
+    <div style="margin-bottom:20px">
+      <h1 style="font-size:22px;font-weight:700;margin-bottom:4px">Asset Utilisation</h1>
+      <p style="font-size:13px;color:var(--muted)">Usage patterns, checkout frequency, and team activity.</p>
+    </div>
+
+    <!-- Report search -->
+    <div class="report-search-wrap">
+      <input
+        id="report-search"
+        class="report-search"
+        type="search"
+        placeholder="Search assets or people…"
+        aria-label="Search assets and people"
+        autocomplete="off"
+        autocorrect="off"
+      >
+    </div>
+
+    <!-- Asset utilisation -->
+    <div class="section section-assets">
+      <div class="print-header" id="print-header-assets"></div>
+      <div class="section-header">
+        <div class="section-header-left">
+          <div class="section-title-row">
+            <span class="section-title">Asset Utilisation</span>
+            <span class="section-count neutral-count" id="asset-count" style="display:none"></span>
+          </div>
+          <span class="section-sub">All-time checkout counts and average durations per asset</span>
+        </div>
+        <div class="section-actions">
+          <button class="btn-action" id="btn-csv-assets">
+            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+              <polyline points="7 10 12 15 17 10"/>
+              <line x1="12" y1="15" x2="12" y2="3"/>
+            </svg>
+            CSV
+          </button>
+          <button class="btn-action" id="btn-print-assets">
+            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <polyline points="6 9 6 2 18 2 18 9"/>
+              <path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/>
+              <rect x="6" y="14" width="12" height="8"/>
+            </svg>
+            Print
+          </button>
+        </div>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr id="asset-header-row">
+              <th class="sortable" data-table="assets" data-col="name">Asset <span class="sort-arrow">▲</span></th>
+              <th class="sortable num" data-table="assets" data-col="checkouts">Checkouts <span class="sort-arrow">▲</span></th>
+              <th class="sortable num col-avg-duration" data-table="assets" data-col="avg_hours">Avg Duration <span class="sort-arrow">▲</span></th>
+              <th class="sortable" data-table="assets" data-col="job">Latest Job <span class="sort-arrow">▲</span></th>
+              <th class="sortable" data-table="assets" data-col="status">Status <span class="sort-arrow">▲</span></th>
+            </tr>
+          </thead>
+          <tbody id="asset-body">
+            <tr class="skel-row"><td><div class="skeleton-line" style="height:13px;width:55%;margin-bottom:6px"></div><div class="skeleton-line" style="height:10px;width:35%"></div></td><td><div class="skeleton-line" style="height:13px;width:28px;margin-left:auto"></div></td><td><div class="skeleton-line" style="height:13px;width:32px;margin-left:auto"></div></td><td><div class="skeleton-line" style="height:13px;width:64px"></div></td><td><div class="skeleton-line" style="height:20px;width:88px;border-radius:100px"></div></td></tr>
+            <tr class="skel-row"><td><div class="skeleton-line" style="height:13px;width:62%;margin-bottom:6px"></div><div class="skeleton-line" style="height:10px;width:42%"></div></td><td><div class="skeleton-line" style="height:13px;width:24px;margin-left:auto"></div></td><td><div class="skeleton-line" style="height:13px;width:28px;margin-left:auto"></div></td><td><div class="skeleton-line" style="height:13px;width:72px"></div></td><td><div class="skeleton-line" style="height:20px;width:76px;border-radius:100px"></div></td></tr>
+            <tr class="skel-row"><td><div class="skeleton-line" style="height:13px;width:48%;margin-bottom:6px"></div><div class="skeleton-line" style="height:10px;width:30%"></div></td><td><div class="skeleton-line" style="height:13px;width:20px;margin-left:auto"></div></td><td><div class="skeleton-line" style="height:13px;width:36px;margin-left:auto"></div></td><td><div class="skeleton-line" style="height:13px;width:56px"></div></td><td><div class="skeleton-line" style="height:20px;width:94px;border-radius:100px"></div></td></tr>
+            <tr class="skel-row"><td><div class="skeleton-line" style="height:13px;width:58%;margin-bottom:6px"></div><div class="skeleton-line" style="height:10px;width:38%"></div></td><td><div class="skeleton-line" style="height:13px;width:26px;margin-left:auto"></div></td><td><div class="skeleton-line" style="height:13px;width:30px;margin-left:auto"></div></td><td><div class="skeleton-line" style="height:13px;width:68px"></div></td><td><div class="skeleton-line" style="height:20px;width:82px;border-radius:100px"></div></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- People -->
+    <div class="section section-people">
+      <div class="print-header" id="print-header-people"></div>
+      <div class="section-header">
+        <div class="section-header-left">
+          <div class="section-title-row">
+            <span class="section-title">People</span>
+            <span class="section-count neutral-count" id="people-count" style="display:none"></span>
+          </div>
+          <span class="section-sub">Everyone who has used the system — rows in red currently hold an overdue asset</span>
+        </div>
+        <div class="section-actions">
+          <button class="btn-action" id="btn-csv-people">
+            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+              <polyline points="7 10 12 15 17 10"/>
+              <line x1="12" y1="15" x2="12" y2="3"/>
+            </svg>
+            CSV
+          </button>
+          <button class="btn-action" id="btn-print-people">
+            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <polyline points="6 9 6 2 18 2 18 9"/>
+              <path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/>
+              <rect x="6" y="14" width="12" height="8"/>
+            </svg>
+            Print
+          </button>
+        </div>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr id="people-header-row">
+              <th class="sortable" data-table="people" data-col="name">Person <span class="sort-arrow">▲</span></th>
+              <th class="sortable num" data-table="people" data-col="checkouts">Checkouts <span class="sort-arrow">▲</span></th>
+              <th class="sortable num" data-table="people" data-col="returns">Returns <span class="sort-arrow">▲</span></th>
+              <th class="sortable num col-avg-duration" data-table="people" data-col="avg_hours">Avg Return Time <span class="sort-arrow">▲</span></th>
+            </tr>
+          </thead>
+          <tbody id="people-body">
+            <tr class="skel-row"><td><div class="skeleton-line" style="height:13px;width:50%"></div></td><td><div class="skeleton-line" style="height:13px;width:24px;margin-left:auto"></div></td><td><div class="skeleton-line" style="height:13px;width:24px;margin-left:auto"></div></td><td><div class="skeleton-line" style="height:13px;width:36px;margin-left:auto"></div></td></tr>
+            <tr class="skel-row"><td><div class="skeleton-line" style="height:13px;width:42%"></div></td><td><div class="skeleton-line" style="height:13px;width:28px;margin-left:auto"></div></td><td><div class="skeleton-line" style="height:13px;width:28px;margin-left:auto"></div></td><td><div class="skeleton-line" style="height:13px;width:32px;margin-left:auto"></div></td></tr>
+            <tr class="skel-row"><td><div class="skeleton-line" style="height:13px;width:56%"></div></td><td><div class="skeleton-line" style="height:13px;width:20px;margin-left:auto"></div></td><td><div class="skeleton-line" style="height:13px;width:20px;margin-left:auto"></div></td><td><div class="skeleton-line" style="height:13px;width:30px;margin-left:auto"></div></td></tr>
+            <tr class="skel-row"><td><div class="skeleton-line" style="height:13px;width:46%"></div></td><td><div class="skeleton-line" style="height:13px;width:26px;margin-left:auto"></div></td><td><div class="skeleton-line" style="height:13px;width:26px;margin-left:auto"></div></td><td><div class="skeleton-line" style="height:13px;width:40px;margin-left:auto"></div></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+  </div>
+
+  <script src="/js/utils.js"></script>
+  <script>
+    let reportAssets = [];
+    let reportPeople = [];
+
+    // ── Sort state ──────────────────────────────────────────────────────────────
+    let assetSort  = { col: 'name', dir: 'asc' };
+    let peopleSort = { col: 'checkouts', dir: 'desc' };
+    let searchQ    = '';
+
+    async function load() {
+      try {
+        const res = await fetch('/api/report');
+        if (!res.ok) throw new Error();
+        const { assets, people } = await res.json();
+        reportAssets = assets;
+        reportPeople = people;
+        applySort('assets');
+        applySort('people');
+      } catch {
+        document.getElementById('asset-body').innerHTML  = '<tr><td colspan="5" class="table-state">Could not load report.</td></tr>';
+        document.getElementById('people-body').innerHTML = '<tr><td colspan="4" class="table-state">Could not load report.</td></tr>';
+      }
+    }
+
+    // ── Sort + search ──────────────────────────────────────────────────────────
+
+    function sortValue(item, col) {
+      if (col === 'name')      return (item.name || '').toLowerCase();
+      if (col === 'checkouts') return item.total_checkouts ?? item.checkouts ?? 0;
+      if (col === 'returns')   return item.returns ?? 0;
+      if (col === 'avg_hours') return item.avg_checkout_hours ?? item.avg_return_hours ?? -1;
+      if (col === 'job')       return (item.job_number || '').toLowerCase();
+      if (col === 'status') {
+        if (item.is_overdue)               return 0;
+        if (item.status === 'checked-out') return 1;
+        return 2;
+      }
+      return 0;
+    }
+
+    function sortArray(arr, col, dir) {
+      return [...arr].sort((a, b) => {
+        const va = sortValue(a, col);
+        const vb = sortValue(b, col);
+        if (va < vb) return dir === 'asc' ? -1 :  1;
+        if (va > vb) return dir === 'asc' ?  1 : -1;
+        return 0;
+      });
+    }
+
+    function updateHeaderArrows(table, col, dir) {
+      const rowId = table === 'assets' ? 'asset-header-row' : 'people-header-row';
+      document.querySelectorAll('#' + rowId + ' th').forEach(th => {
+        th.classList.remove('sort-asc', 'sort-desc');
+        const arrow = th.querySelector('.sort-arrow');
+        if (arrow) arrow.textContent = '▲';
+        if (th.dataset.col === col) {
+          th.classList.add(dir === 'asc' ? 'sort-asc' : 'sort-desc');
+          if (arrow) arrow.textContent = dir === 'asc' ? '▲' : '▼';
+        }
+      });
+    }
+
+    function applySort(table) {
+      if (table === 'assets') {
+        updateHeaderArrows('assets', assetSort.col, assetSort.dir);
+        let data = sortArray(reportAssets, assetSort.col, assetSort.dir);
+        if (searchQ) {
+          data = data.filter(a =>
+            (a.name || '').toLowerCase().includes(searchQ) ||
+            (typeLabel(a) || '').toLowerCase().includes(searchQ)
+          );
+        }
+        renderAssets(data);
+      } else {
+        updateHeaderArrows('people', peopleSort.col, peopleSort.dir);
+        let data = sortArray(reportPeople, peopleSort.col, peopleSort.dir);
+        if (searchQ) {
+          data = data.filter(p =>
+            (p.name || '').toLowerCase().includes(searchQ)
+          );
+        }
+        renderPeople(data);
+      }
+    }
+
+    function initSortHeaders() {
+      document.querySelectorAll('thead th.sortable').forEach(th => {
+        th.addEventListener('click', () => {
+          const table = th.dataset.table;
+          const col   = th.dataset.col;
+          if (table === 'assets') {
+            if (assetSort.col === col) {
+              assetSort.dir = assetSort.dir === 'asc' ? 'desc' : 'asc';
+            } else {
+              assetSort.col = col;
+              assetSort.dir = (col === 'checkouts' || col === 'status') ? 'asc' : 'asc';
+              if (col === 'checkouts') assetSort.dir = 'desc';
+            }
+            applySort('assets');
+          } else {
+            if (peopleSort.col === col) {
+              peopleSort.dir = peopleSort.dir === 'asc' ? 'desc' : 'asc';
+            } else {
+              peopleSort.col = col;
+              peopleSort.dir = (col === 'checkouts' || col === 'returns') ? 'desc' : 'asc';
+            }
+            applySort('people');
+          }
+        });
+      });
+    }
+
+    // ── CSV exports ────────────────────────────────────────────────────────────
+
+    function downloadCSV(rows, filename) {
+      const csv  = rows.map(r => r.map(v => `"${String(v).replace(/"/g, '""')}"`).join(',')).join('\r\n');
+      const blob = new Blob([csv], { type: 'text/csv' });
+      const url  = URL.createObjectURL(blob);
+      const a    = document.createElement('a');
+      a.href = url; a.download = filename; a.click();
+      URL.revokeObjectURL(url);
+    }
+
+    function exportAssetsCSV() {
+      const header = ['Asset', 'Type', 'Status', 'Checkouts', 'Avg Duration', 'Overdue', 'Held By', 'Job Number'];
+      const rows = reportAssets.map(a => {
+        const status = a.is_overdue ? 'Overdue' : a.status === 'checked-out' ? 'Checked Out' : 'Available';
+        return [a.name, typeLabel(a) || '', status, a.total_checkouts || 0,
+                fmtDurationRaw(a.avg_checkout_hours), a.is_overdue ? 'Yes' : 'No',
+                a.checked_out_by || '', a.job_number || ''];
+      });
+      downloadCSV([header, ...rows], `asset-utilisation-${new Date().toISOString().slice(0, 10)}.csv`);
+    }
+
+    function exportPeopleCSV() {
+      const header = ['Person', 'Checkouts', 'Returns', 'Avg Return Time', 'Currently Overdue'];
+      const rows = reportPeople.map(p => [
+        p.name, p.checkouts, p.returns,
+        fmtDurationRaw(p.avg_return_hours),
+        p.has_overdue ? 'Yes' : 'No',
+      ]);
+      downloadCSV([header, ...rows], `people-report-${new Date().toISOString().slice(0, 10)}.csv`);
+    }
+
+    function fmtDurationRaw(hours) {
+      if (hours === null || hours === undefined) return '';
+      if (hours < 1)  return '< 1h';
+      if (hours < 24) return Math.round(hours) + 'h';
+      const days = hours / 24;
+      return (Number.isInteger(days) ? days : days.toFixed(1)) + 'd';
+    }
+
+    // ── Print ──────────────────────────────────────────────────────────────────
+
+    function printSection(sectionClass, headerId, title) {
+      const date = new Date().toLocaleDateString(undefined, { day: 'numeric', month: 'long', year: 'numeric' });
+      document.getElementById(headerId).textContent = `Aevum Aevi — ${title} — ${date}`;
+      document.body.classList.add(sectionClass);
+      window.print();
+      document.body.classList.remove(sectionClass);
+    }
+
+    // Search input
+    document.getElementById('report-search').addEventListener('input', e => {
+      searchQ = e.target.value.trim().toLowerCase();
+      applySort('assets');
+      applySort('people');
+    });
+
+    document.getElementById('btn-csv-assets').addEventListener('click', exportAssetsCSV);
+    document.getElementById('btn-csv-people').addEventListener('click', exportPeopleCSV);
+    document.getElementById('btn-print-assets').addEventListener('click',
+      () => printSection('printing-assets', 'print-header-assets', 'Asset Utilisation'));
+    document.getElementById('btn-print-people').addEventListener('click',
+      () => printSection('printing-people', 'print-header-people', 'People'));
+
+    function renderAssets(assets) {
+      // Update count badge
+      const countEl = document.getElementById('asset-count');
+      countEl.textContent = assets.length;
+      countEl.style.display = assets.length > 0 ? '' : 'none';
+
+      if (!assets.length) {
+        document.getElementById('asset-body').innerHTML =
+          '<tr><td colspan="5" class="table-state">No assets.</td></tr>';
+        return;
+      }
+
+      document.getElementById('asset-body').innerHTML = assets.map(a => {
+        const statusBadge = a.status === 'retired'
+          ? `<span class="badge" style="background:rgba(156,163,175,0.12);color:#9ca3af"><span class="badge-dot" style="background:#9ca3af"></span>Retired</span>`
+          : a.is_overdue
+          ? `<span class="badge badge-overdue"><span class="badge-dot"></span>Overdue</span>`
+          : a.status === 'checked-out'
+            ? `<span class="badge badge-out"><span class="badge-dot"></span>Checked Out</span>`
+            : `<span class="badge badge-available"><span class="badge-dot"></span>Available</span>`;
+
+        const jobCell = a.job_number
+          ? `<span style="font-family:'SF Mono','Fira Code',monospace;font-size:12px;color:var(--orange)">${esc(a.job_number)}</span>`
+          : `<span class="cell-muted">—</span>`;
+
+        return `<tr>
+          <td>
+            <div class="cell-primary">${esc(a.name)}</div>
+            ${typeLabel(a) ? `<div class="cell-type">${esc(typeLabel(a))}</div>` : ''}
+            ${a.tag_id ? `<div class="cell-secondary">${esc(a.tag_id)}</div>` : ''}
+          </td>
+          <td class="num">${a.total_checkouts || '<span class="cell-muted">0</span>'}</td>
+          <td class="num">${fmtDuration(a.avg_checkout_hours)}</td>
+          <td>${jobCell}</td>
+          <td>${statusBadge}</td>
+        </tr>`;
+      }).join('');
+    }
+
+    function renderPeople(people) {
+      // Update count badge
+      const countEl = document.getElementById('people-count');
+      countEl.textContent = people.length;
+      countEl.style.display = people.length > 0 ? '' : 'none';
+
+      if (!people.length) {
+        document.getElementById('people-body').innerHTML =
+          '<tr><td colspan="4" class="table-state">No activity recorded yet.</td></tr>';
+        return;
+      }
+
+      document.getElementById('people-body').innerHTML = people.map(p => {
+        const unreturned = p.checkouts - p.returns;
+        const flag = p.has_overdue
+          ? `<span class="overdue-flag">&#9679; Overdue item</span>`
+          : '';
+
+        return `<tr class="${p.has_overdue ? 'row-overdue' : ''}">
+          <td>
+            <span class="cell-primary">${esc(p.name)}</span>${flag}
+            ${unreturned > 0
+              ? `<div style="font-size:11px;color:var(--muted);margin-top:2px">${unreturned} currently out</div>`
+              : ''}
+          </td>
+          <td class="num">${p.checkouts}</td>
+          <td class="num">${p.returns}</td>
+          <td class="num">${fmtDuration(p.avg_return_hours)}</td>
+        </tr>`;
+      }).join('');
+    }
+
+    // ── Helpers ────────────────────────────────────────────────────────────────
+
+    function fmtDuration(hours) {
+      if (hours === null || hours === undefined) return '<span class="cell-muted">—</span>';
+      if (hours < 1)    return '&lt; 1h';
+      if (hours < 24)   return Math.round(hours) + 'h';
+      const days = hours / 24;
+      return (Number.isInteger(days) ? days : days.toFixed(1)) + 'd';
+    }
+
+    function typeLabel(item) {
+      return [item.type_name, item.type_size].filter(Boolean).join(' · ') || null;
+    }
+
+    // ── Manager nav ────────────────────────────────────────────────────────────
+    (async () => {
+      const LOCK = `<svg width="12" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>`;
+      const CHEV = `<svg width="9" height="5" viewBox="0 0 9 5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M1 1l3.5 3L8 1"/></svg>`;
+      const ICONS = {
+        add:     `<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="3"/><line x1="12" y1="8" x2="12" y2="16"/><line x1="8" y1="12" x2="16" y2="12"/></svg>`,
+        types:   `<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>`,
+        archive: `<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="21 8 21 21 3 21 3 8"/><rect x="1" y="3" width="22" height="5"/><line x1="10" y1="12" x2="14" y2="12"/></svg>`,
+        key:     `<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="7.5" cy="15.5" r="5.5"/><path d="M21 2l-9.6 9.6"/><path d="M15.5 7.5l3 3L22 7l-3-3"/></svg>`,
+        lock:    `<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>`,
+        reset:   `<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/><path d="M10 11v6"/><path d="M14 11v6"/><path d="M9 6V4a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2"/></svg>`,
+      };
+      const wrap = document.getElementById('manager-nav');
+      if (!wrap) return;
+      let unlocked = false;
+      try { unlocked = (await fetch('/api/session').then(r => r.json())).managerUnlocked; } catch {}
+      if (!unlocked) {
+        const next = encodeURIComponent(location.pathname);
+        wrap.innerHTML = `<a href="/manager/login?next=${next}" class="mgr-pill">${LOCK} Manager</a>`;
+        return;
+      }
+      const p = location.pathname;
+      const isActive = h => (h.includes('/assets') ? p.startsWith('/manager/assets') : p === h) ? ' mgr-item-active' : '';
+      const nav = (h, label, desc, icon, delay) =>
+        `<a href="${h}" class="mgr-item${isActive(h)}" style="--mgr-delay:${delay}s">
+          <span class="mgr-item-icon">${icon}</span>
+          <span class="mgr-item-body">
+            <span class="mgr-item-label">${label}</span>
+            <span class="mgr-item-desc">${desc}</span>
+          </span>
+        </a>`;
+      wrap.innerHTML = `
+        <button class="mgr-pill mgr-pill-active" id="mgr-btn">${LOCK} Manager ${CHEV}</button>
+        <div class="mgr-menu" id="mgr-menu">
+          <div class="mgr-header">
+            <span class="mgr-header-label">Manager</span>
+            <span class="mgr-header-status"><span class="mgr-status-dot"></span>Unlocked</span>
+          </div>
+          ${nav('/manager/assets/add', 'Add Asset',   'Register a new asset',    ICONS.add,     0.04)}
+          ${nav('/manager/types',      'Asset Types',  'Manage asset categories', ICONS.types,   0.08)}
+          ${nav('/manager/retired',    'Retired',      'Decommissioned assets',   ICONS.archive, 0.12)}
+          <div class="mgr-divider"></div>
+          ${nav('/manager/change-pin', 'Change PIN',   'Update manager PIN',        ICONS.key,     0.16)}
+          ${nav('/manager/reset',      'Reset Data',   'Wipe all assets & history', ICONS.reset,   0.20)}
+          <button class="mgr-item mgr-lock-btn" id="mgr-lock" style="--mgr-delay:0.24s">
+            <span class="mgr-item-icon">${ICONS.lock}</span>
+            <span class="mgr-item-body">
+              <span class="mgr-item-label">Lock</span>
+              <span class="mgr-item-desc">End manager session</span>
+            </span>
+          </button>
+        </div>`;
+      const btn = document.getElementById('mgr-btn');
+      const menu = document.getElementById('mgr-menu');
+      btn.addEventListener('click', e => { e.stopPropagation(); menu.classList.toggle('mgr-open'); });
+      document.addEventListener('click', () => menu.classList.remove('mgr-open'));
+      document.getElementById('mgr-lock').addEventListener('click', async () => {
+        await fetch('/manager/lock', { method: 'POST' });
+        location.href = '/dashboard';
+      });
+    })();
+
+    initSortHeaders();
+    load();
+  </script>
+</body>
+</html>

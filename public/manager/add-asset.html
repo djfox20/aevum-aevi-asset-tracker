@@ -1,0 +1,1091 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#e11f23">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <title>Add Asset · Aevum Aevi</title>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --bg:      #0d0d0f;
+      --surface: #17171b;
+      --surface2: #1e1e24;
+      --border:  #2e2e38;
+      --text:    #f0f0f5;
+      --muted:   #78788c;
+      --green:   #34d399;
+      --red:     #f87171;
+      --blue:    #60a5fa;
+      --radius:  14px;
+      --primary: #e11f23;
+    }
+
+    html, body {
+      min-height: 100%;
+      background: var(--bg);
+      color: var(--text);
+      font-family: 'Outfit', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .brand-bar {
+      height: 4px;
+      background: var(--primary);
+    }
+
+    .page {
+      max-width: 600px;
+      margin: 0 auto;
+      padding: 32px 24px 56px;
+    }
+
+    /* ── Header ──────────────────────────────────────── */
+    header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      padding: 20px 24px;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 0;
+    }
+
+    .header-left { display: flex; align-items: center; gap: 22px; min-width: 0; }
+
+    .wordmark {
+      font-size: 15px;
+      font-weight: 700;
+      letter-spacing: 0.02em;
+      color: var(--text);
+      white-space: nowrap;
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      text-decoration: none;
+    }
+
+    .wordmark-mark {
+      width: 26px;
+      height: 26px;
+      background: var(--primary);
+      border-radius: 7px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    nav { display: flex; gap: 2px; }
+
+    .nav-link {
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--muted);
+      text-decoration: none;
+      padding: 6px 11px;
+      border-radius: 8px;
+      transition: color 0.15s, background 0.15s;
+    }
+
+    .nav-link:hover  { color: var(--text); background: rgba(255,255,255,0.06); }
+    .nav-link.active { color: var(--text); background: rgba(255,255,255,0.08); font-weight: 600; }
+
+    .lock-btn {
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--muted);
+      background: none;
+      border: 1px solid var(--border);
+      border-radius: 7px;
+      padding: 5px 10px;
+      cursor: pointer;
+      text-decoration: none;
+      transition: color 0.15s, border-color 0.15s;
+      white-space: nowrap;
+    }
+
+    .lock-btn:hover { color: var(--text); border-color: var(--muted); }
+
+    .header-right { display: flex; align-items: center; gap: 12px; flex-shrink: 0; }
+
+    /* ── Page title ──────────────────────────────────── */
+    .page-heading {
+      margin-bottom: 28px;
+    }
+
+    .page-heading h1 {
+      font-size: 22px;
+      font-weight: 700;
+      margin-bottom: 4px;
+    }
+
+    .page-heading p {
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    /* ── Form card ───────────────────────────────────── */
+    .form-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+      margin-bottom: 16px;
+    }
+
+    .field {
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+    }
+
+    .field label {
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--muted);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .optional {
+      font-size: 10px;
+      font-weight: 500;
+      letter-spacing: 0.06em;
+      color: var(--border);
+      text-transform: uppercase;
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      padding: 1px 5px;
+    }
+
+    input, select, textarea {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      color: var(--text);
+      font-size: 15px;
+      font-family: inherit;
+      padding: 12px 14px;
+      outline: none;
+      width: 100%;
+      transition: border-color 0.15s;
+      appearance: none;
+      -webkit-appearance: none;
+    }
+
+    input::placeholder,
+    textarea::placeholder { color: var(--muted); opacity: 0.7; }
+
+    input:focus, select:focus, textarea:focus {
+      border-color: var(--blue);
+    }
+
+    input.error, select.error, textarea.error {
+      border-color: var(--red);
+    }
+
+    select {
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%2378788c' stroke-width='1.5' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+      background-repeat: no-repeat;
+      background-position: right 14px center;
+      padding-right: 36px;
+      cursor: pointer;
+    }
+
+    textarea { resize: vertical; min-height: 80px; }
+
+    .field-error {
+      font-size: 12px;
+      color: var(--red);
+      display: none;
+    }
+
+    .field-error.visible { display: block; }
+
+    /* ── Collapsible custom ID ────────────────────────── */
+    .custom-id-toggle {
+      margin-top: -8px;
+    }
+
+    .custom-id-toggle summary {
+      font-size: 13px;
+      color: var(--muted);
+      cursor: pointer;
+      list-style: none;
+      user-select: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .custom-id-toggle summary::-webkit-details-marker { display: none; }
+
+    .custom-id-toggle summary::before {
+      content: '▸';
+      font-size: 10px;
+      transition: transform 0.15s;
+      display: inline-block;
+    }
+
+    .custom-id-toggle[open] summary::before {
+      transform: rotate(90deg);
+    }
+
+    /* ── Divider ─────────────────────────────────────── */
+    .divider {
+      height: 1px;
+      background: var(--border);
+      margin: 4px 0;
+    }
+
+    /* ── Quick-add toggle ────────────────────────────── */
+    .toggle-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px 20px;
+      cursor: pointer;
+      user-select: none;
+      margin-bottom: 16px;
+    }
+
+    .toggle-row:hover { background: var(--surface2); }
+
+    .toggle-label { font-size: 14px; font-weight: 500; }
+    .toggle-sub   { font-size: 12px; color: var(--muted); margin-top: 2px; }
+
+    .toggle-switch {
+      width: 44px;
+      height: 26px;
+      border-radius: 13px;
+      background: var(--border);
+      position: relative;
+      flex-shrink: 0;
+      transition: background 0.2s;
+    }
+
+    .toggle-switch::after {
+      content: '';
+      position: absolute;
+      left: 3px;
+      top: 3px;
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      background: var(--muted);
+      transition: transform 0.2s, background 0.2s;
+    }
+
+    .toggle-switch.on {
+      background: rgba(96, 165, 250, 0.3);
+    }
+
+    .toggle-switch.on::after {
+      transform: translateX(18px);
+      background: var(--blue);
+    }
+
+    /* ── Submit button ───────────────────────────────── */
+    .btn-submit {
+      width: 100%;
+      padding: 16px;
+      border: none;
+      border-radius: var(--radius);
+      background: var(--blue);
+      color: #0a0a0f;
+      font-size: 15px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: opacity 0.15s, transform 0.1s;
+    }
+
+    .btn-submit:hover   { opacity: 0.9; }
+    .btn-submit:active  { transform: scale(0.99); }
+    .btn-submit:disabled { opacity: 0.5; cursor: default; }
+
+    /* ── Pairing wizard ──────────────────────────────── */
+    #success-card {
+      display: none;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 28px 24px;
+    }
+
+    .wizard-header {
+      display: flex;
+      align-items: flex-start;
+      gap: 16px;
+      margin-bottom: 24px;
+    }
+
+    .success-icon {
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      background: rgba(52, 211, 153, 0.15);
+      color: var(--green);
+      font-size: 22px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .wizard-title-block {
+      min-width: 0;
+      flex: 1;
+    }
+
+    .success-name {
+      font-size: 20px;
+      font-weight: 700;
+      margin-bottom: 8px;
+      line-height: 1.2;
+      word-break: break-word;
+    }
+
+    .wizard-badges {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      font-size: 12px;
+      font-weight: 600;
+      border-radius: 6px;
+      padding: 3px 8px;
+      background: var(--surface2);
+      border: 1px solid var(--border);
+      color: var(--muted);
+    }
+
+    .badge-tag {
+      font-family: 'SF Mono', 'Fira Code', 'Cascadia Code', monospace;
+      color: var(--blue);
+      border-color: rgba(96, 165, 250, 0.25);
+      background: rgba(96, 165, 250, 0.07);
+    }
+
+    /* ── QR section ──────────────────────────────────── */
+    .qr-section {
+      margin-bottom: 24px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .qr-container {
+      background: #ffffff;
+      border-radius: 12px;
+      padding: 12px;
+      display: inline-block;
+      line-height: 0;
+    }
+
+    .qr-container img {
+      display: block;
+      width: 240px;
+      height: 240px;
+      image-rendering: pixelated;
+    }
+
+    .qr-url {
+      font-size: 11px;
+      font-family: 'SF Mono', 'Fira Code', 'Cascadia Code', monospace;
+      color: var(--muted);
+      text-align: center;
+      word-break: break-all;
+      max-width: 300px;
+    }
+
+    /* ── Action buttons ──────────────────────────────── */
+    .wizard-actions {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+
+    .btn-nfc {
+      width: 100%;
+      min-height: 52px;
+      padding: 14px 18px;
+      border: none;
+      border-radius: var(--radius);
+      background: var(--primary);
+      color: #fff;
+      font-size: 15px;
+      font-weight: 700;
+      font-family: inherit;
+      cursor: pointer;
+      transition: opacity 0.15s, background 0.2s;
+    }
+
+    .btn-nfc:hover   { opacity: 0.9; }
+    .btn-nfc:disabled { opacity: 0.6; cursor: default; }
+
+    .wizard-row {
+      display: flex;
+      gap: 10px;
+    }
+
+    .btn-copy,
+    .btn-print {
+      flex: 1;
+      min-height: 52px;
+      padding: 13px 16px;
+      background: transparent;
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      font-size: 14px;
+      font-weight: 600;
+      font-family: inherit;
+      cursor: pointer;
+      transition: border-color 0.15s, background 0.15s;
+    }
+
+    .btn-copy:hover,
+    .btn-print:hover { background: var(--surface2); border-color: var(--muted); }
+
+    /* ── Hint text ───────────────────────────────────── */
+    .pair-hint {
+      font-size: 13px;
+      color: var(--muted);
+      text-align: center;
+      line-height: 1.5;
+      padding: 0 4px;
+      margin-bottom: 24px;
+    }
+
+    /* ── Add another button ──────────────────────────── */
+    .btn-another {
+      width: 100%;
+      min-height: 52px;
+      padding: 13px 16px;
+      background: transparent;
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      font-size: 14px;
+      font-weight: 600;
+      font-family: inherit;
+      cursor: pointer;
+      transition: border-color 0.15s, background 0.15s;
+    }
+
+    .btn-another:hover { background: var(--surface2); border-color: var(--muted); }
+
+    /* ── Toast ───────────────────────────────────────── */
+    .toast {
+      position: fixed;
+      bottom: calc(24px + env(safe-area-inset-bottom, 0px));
+      left: 50%;
+      transform: translateX(-50%) translateY(16px);
+      background: #1e1e26;
+      border: 1px solid var(--border);
+      color: var(--text);
+      font-size: 14px;
+      font-weight: 500;
+      padding: 11px 20px;
+      border-radius: 100px;
+      white-space: nowrap;
+      opacity: 0;
+      transition: opacity 0.2s, transform 0.2s;
+      pointer-events: none;
+      z-index: 50;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    .toast-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--green);
+      flex-shrink: 0;
+    }
+
+    /* ── Manager nav pill + dropdown ──────────────────────── */
+    #manager-nav { position: relative; flex-shrink: 0; }
+
+    .mgr-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--muted);
+      background: none;
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      padding: 6px 11px;
+      cursor: pointer;
+      text-decoration: none;
+      white-space: nowrap;
+      transition: color 0.15s, border-color 0.15s, background 0.15s;
+    }
+    .mgr-pill:hover,
+    .mgr-pill-active { color: var(--text); border-color: #3e3e50; }
+
+    .mgr-menu {
+      position: absolute;
+      top: calc(100% + 10px);
+      right: 0;
+      background: #1c1c22;
+      border: 1px solid rgba(255,255,255,0.07);
+      border-radius: 14px;
+      padding: 6px;
+      min-width: 242px;
+      z-index: 50;
+      box-shadow: 0 16px 48px rgba(0,0,0,0.55), 0 0 0 1px rgba(255,255,255,0.03);
+      opacity: 0;
+      pointer-events: none;
+      transform: translateY(-6px) scale(0.97);
+      transform-origin: top right;
+      transition: opacity 0.15s ease, transform 0.15s ease;
+    }
+    .mgr-menu.mgr-open { opacity: 1; pointer-events: auto; transform: translateY(0) scale(1); }
+
+    .mgr-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 8px 10px 9px;
+      border-bottom: 1px solid rgba(255,255,255,0.06);
+      margin-bottom: 4px;
+    }
+    .mgr-header-label {
+      font-size: 10px; font-weight: 700; letter-spacing: 0.11em;
+      text-transform: uppercase; color: var(--muted);
+    }
+    .mgr-header-status {
+      display: flex; align-items: center; gap: 5px;
+      font-size: 10px; font-weight: 600; color: var(--green);
+    }
+    .mgr-status-dot {
+      width: 5px; height: 5px; border-radius: 50%;
+      background: var(--green); box-shadow: 0 0 6px var(--green);
+    }
+
+    .mgr-item {
+      display: flex; align-items: center; gap: 10px;
+      width: 100%; padding: 7px 8px;
+      color: var(--text); text-decoration: none; border: none;
+      background: none; border-radius: 9px; cursor: pointer;
+      text-align: left; font-family: inherit; transition: background 0.1s;
+    }
+    .mgr-item:hover { background: rgba(255,255,255,0.06); }
+    .mgr-item-active {
+      background: rgba(225,31,35,0.07);
+      box-shadow: inset 3px 0 0 var(--primary, #e11f23);
+    }
+    .mgr-item-active:hover { background: rgba(225,31,35,0.10); }
+
+    .mgr-item-icon {
+      display: flex; align-items: center; justify-content: center;
+      width: 30px; height: 30px; border-radius: 7px;
+      background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.08);
+      flex-shrink: 0; color: var(--muted);
+      transition: background 0.1s, border-color 0.1s, color 0.1s;
+    }
+    .mgr-item:hover .mgr-item-icon {
+      background: rgba(255,255,255,0.09); border-color: rgba(255,255,255,0.14); color: var(--text);
+    }
+    .mgr-item-active .mgr-item-icon {
+      background: rgba(225,31,35,0.14); border-color: rgba(225,31,35,0.24); color: var(--primary, #e11f23);
+    }
+
+    .mgr-item-body { display: flex; flex-direction: column; gap: 1px; min-width: 0; flex: 1; }
+    .mgr-item-label { font-weight: 600; font-size: 13px; }
+    .mgr-item-desc  { font-size: 11px; color: var(--muted); }
+    .mgr-divider    { height: 1px; background: rgba(255,255,255,0.06); margin: 4px 0; }
+
+    .mgr-lock-btn .mgr-item-icon {
+      background: rgba(248,113,113,0.07); border-color: rgba(248,113,113,0.14); color: var(--red);
+    }
+    .mgr-lock-btn:hover { background: rgba(248,113,113,0.06); }
+    .mgr-lock-btn:hover .mgr-item-icon {
+      background: rgba(248,113,113,0.14); border-color: rgba(248,113,113,0.28); color: var(--red);
+    }
+
+    @keyframes mgr-item-in {
+      from { opacity: 0; transform: translateY(5px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+    .mgr-menu.mgr-open .mgr-item {
+      animation: mgr-item-in 0.22s ease both;
+      animation-delay: var(--mgr-delay, 0s);
+    }
+
+    /* ── Print layout ────────────────────────────────── */
+    @media print {
+      .brand-bar, header, .page-heading, #form-wrap, .toast,
+      #manager-nav, .wizard-actions, .pair-hint, .btn-another { display: none !important; }
+
+      body { background: #fff; color: #000; }
+      .page { padding: 0; max-width: 100%; }
+
+      #success-card {
+        display: block !important;
+        border: none;
+        background: #fff;
+        padding: 0;
+      }
+
+      .wizard-header { margin-bottom: 16px; }
+      .success-icon { display: none; }
+
+      .qr-section { page-break-inside: avoid; }
+      .qr-container {
+        background: #ffffff !important;
+        print-color-adjust: exact;
+        -webkit-print-color-adjust: exact;
+      }
+
+      .wizard-actions { display: none !important; }
+    }
+  </style>
+  <link rel="stylesheet" href="/manager/manager-theme.css">
+  <script src="/js/qrcode.min.js"></script>
+</head>
+<body>
+  <div class="brand-bar"></div>
+  <header>
+      <div class="header-left">
+        <a href="/dashboard" class="wordmark">
+          <div class="wordmark-mark">
+            <svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="white" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="1.5" y="5" width="11" height="7.5" rx="1.5"/>
+              <path d="M4.5 5V3.5a2.5 2.5 0 0 1 5 0V5"/>
+            </svg>
+          </div>
+          <span class="wordmark-text">Aevum Aevi</span>
+        </a>
+        <nav>
+          <a href="/dashboard" class="nav-link">Dashboard</a>
+          <a href="/activity"  class="nav-link">Activity</a>
+          <a href="/report"    class="nav-link">Report</a>
+        </nav>
+      </div>
+      <div class="header-right">
+        <div id="manager-nav"></div>
+      </div>
+    </header>
+
+  <div class="page">
+    <div class="page-heading">
+      <h1>Add Asset</h1>
+      <p>Register a new asset and assign it an NFC tag.</p>
+    </div>
+
+    <!-- Form -->
+    <div id="form-wrap">
+      <div class="form-card" id="form-card">
+
+        <div class="field">
+          <label for="asset_type_id">Asset Type</label>
+          <select id="asset_type_id">
+            <option value="">Select type…</option>
+          </select>
+          <span class="field-error" id="err-type"></span>
+        </div>
+
+        <div class="field">
+          <label for="name">Name</label>
+          <input id="name" type="text" placeholder="e.g. Ladder 14">
+          <span class="field-error" id="err-name"></span>
+        </div>
+
+        <div class="field">
+          <label for="location">Location</label>
+          <input id="location" type="text" value="Main Warehouse">
+        </div>
+
+        <details class="custom-id-toggle">
+          <summary>Use a specific tag ID instead</summary>
+          <div class="field" style="margin-top: 12px;">
+            <input id="tag_id" type="text" placeholder="e.g. AAV-L006" autocomplete="off">
+            <span class="field-error" id="err-tag_id"></span>
+          </div>
+        </details>
+
+        <div class="divider"></div>
+
+        <div class="field">
+          <label for="notes">Notes <span class="optional">optional</span></label>
+          <textarea id="notes" placeholder="Any notes about this asset…"></textarea>
+        </div>
+
+      </div>
+
+      <!-- Quick-add toggle -->
+      <div class="toggle-row" id="toggle-row">
+        <div>
+          <div class="toggle-label">Quick-add mode</div>
+          <div class="toggle-sub">Clear form after each save — stay on this page to add multiple assets</div>
+        </div>
+        <div class="toggle-switch" id="toggle-switch"></div>
+      </div>
+
+      <button class="btn-submit" id="btn-submit">Add Asset</button>
+    </div>
+
+    <!-- Pairing wizard (non-quick-add) -->
+    <div id="success-card">
+      <div class="wizard-header">
+        <div class="success-icon">✓</div>
+        <div class="wizard-title-block">
+          <div class="success-name" id="sc-name"></div>
+          <div class="wizard-badges">
+            <span class="badge" id="sc-type"></span>
+            <span class="badge badge-tag" id="sc-tag"></span>
+          </div>
+        </div>
+      </div>
+
+      <div class="qr-section">
+        <div class="qr-container">
+          <img id="qr-img" src="" alt="QR code" width="240" height="240">
+        </div>
+        <div class="qr-url" id="sc-url"></div>
+      </div>
+
+      <div class="wizard-actions" id="wizard-actions">
+        <!-- NFC write button — only shown if NDEFReader is available -->
+        <button class="btn-nfc" id="btn-nfc" style="display:none" onclick="writeNfcTag()">Write NFC Tag</button>
+        <div class="wizard-row">
+          <button class="btn-copy" id="btn-copy" onclick="copyLink()">Copy Link</button>
+          <button class="btn-print" onclick="window.print()">Print QR Label</button>
+        </div>
+      </div>
+
+      <p class="pair-hint" id="pair-hint">Scan this QR code with any phone, or write it to an NFC tag</p>
+
+      <button class="btn-another" id="btn-another">Add another</button>
+    </div>
+
+  </div>
+
+  <div class="toast" id="toast">
+    <span class="toast-dot"></span>
+    <span id="toast-msg"></span>
+  </div>
+
+  <script src="/js/utils.js"></script>
+  <script>
+    let quickAdd  = false;
+    let assetTypes = [];
+    let _currentScanUrl = '';
+    let _currentAssetName = '';
+
+    // ── Load asset types ──────────────────────────────────────────────────────
+
+    async function loadTypes() {
+      try {
+        const res = await fetch('/api/assets/types');
+        assetTypes = await res.json();
+        const sel = document.getElementById('asset_type_id');
+        assetTypes.forEach(t => {
+          const label = [t.name, t.size].filter(Boolean).join(' ');
+          sel.insertAdjacentHTML('beforeend',
+            `<option value="${t.id}">${esc(label)}</option>`);
+        });
+      } catch {
+        // Non-critical — user can still type
+      }
+    }
+
+    // ── Toggle ────────────────────────────────────────────────────────────────
+
+    document.getElementById('toggle-row').addEventListener('click', () => {
+      quickAdd = !quickAdd;
+      document.getElementById('toggle-switch').classList.toggle('on', quickAdd);
+    });
+
+    // ── Submit ────────────────────────────────────────────────────────────────
+
+    document.getElementById('btn-submit').addEventListener('click', submit);
+
+    async function submit() {
+      clearErrors();
+
+      const asset_type_id = document.getElementById('asset_type_id').value;
+      const name          = document.getElementById('name').value.trim();
+      const location      = document.getElementById('location').value.trim();
+      const notes         = document.getElementById('notes').value.trim();
+      const tagIdEl       = document.getElementById('tag_id');
+      const tag_id        = tagIdEl ? tagIdEl.value.trim() : '';
+
+      // Validate
+      let valid = true;
+      if (!asset_type_id) { showError('type', 'Please select a type'); valid = false; }
+      if (!name)          { showError('name', 'Name is required'); valid = false; }
+      if (!valid) return;
+
+      const btn = document.getElementById('btn-submit');
+      btn.disabled = true;
+      btn.textContent = 'Saving…';
+
+      const body = { asset_type_id: Number(asset_type_id), name, location, notes: notes || null };
+      if (tag_id) body.tag_id = tag_id;
+
+      try {
+        const res = await fetch('/api/assets', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(body),
+        });
+
+        const data = await res.json();
+
+        if (!res.ok) {
+          const msg = (data.error || '').toLowerCase().includes('unique')
+            ? 'That tag ID is already in use'
+            : (data.error || 'Something went wrong');
+          showError('tag_id', msg);
+          if (tagIdEl) tagIdEl.classList.add('error');
+          return;
+        }
+
+        if (quickAdd) {
+          showToast(`Asset created — ${data.tag_id || data.name}`);
+          resetForm(true);
+          document.getElementById('name').focus();
+        } else {
+          showSuccess(data);
+        }
+
+      } catch {
+        showError('name', 'Connection error — please try again');
+      } finally {
+        btn.disabled = false;
+        btn.textContent = 'Add Asset';
+      }
+    }
+
+    // ── Success / Pairing wizard ──────────────────────────────────────────────
+
+    function showSuccess(asset) {
+      const typeLine = [asset.type_name, asset.type_size].filter(Boolean).join(' · ');
+      const scanUrl  = `${location.origin}/scan/${encodeURIComponent(asset.tag_id)}`;
+
+      _currentScanUrl   = scanUrl;
+      _currentAssetName = asset.name;
+
+      document.getElementById('sc-name').textContent = asset.name;
+      document.getElementById('sc-type').textContent = typeLine || 'Unknown type';
+      document.getElementById('sc-tag').textContent  = asset.tag_id || '—';
+      document.getElementById('sc-url').textContent  = scanUrl;
+
+      // Render QR code
+      try {
+        const qr = qrcode(0, 'M');
+        qr.addData(scanUrl);
+        qr.make();
+        const dataUrl = qr.createDataURL(4, 0);
+        document.getElementById('qr-img').src = dataUrl;
+      } catch (e) {
+        document.getElementById('qr-img').alt = 'QR generation failed';
+      }
+
+      // Show NFC button only if NDEFReader is available
+      if ('NDEFReader' in window) {
+        document.getElementById('btn-nfc').style.display = '';
+      }
+
+      document.getElementById('form-wrap').style.display   = 'none';
+      document.getElementById('success-card').style.display = 'block';
+    }
+
+    // ── NFC write ─────────────────────────────────────────────────────────────
+
+    async function writeNfcTag() {
+      const btn  = document.getElementById('btn-nfc');
+      const hint = document.getElementById('pair-hint');
+      btn.disabled = true;
+      btn.textContent = 'Hold phone to sticker…';
+      hint.textContent = 'Keep the phone still until you feel a vibration.';
+      try {
+        const ndef = new NDEFReader();
+        await ndef.write({ records: [{ recordType: 'url', data: _currentScanUrl }] });
+        btn.textContent = '✓ Tag written!';
+        btn.style.background = 'var(--green, #16a34a)';
+        hint.innerHTML = `Stick it on your <strong>${esc(_currentAssetName)}</strong>`;
+      } catch (err) {
+        btn.disabled = false;
+        btn.textContent = 'Write NFC Tag';
+        hint.textContent = 'Could not write — make sure NFC is on. You can use the QR code instead.';
+      }
+    }
+
+    // ── Copy link ─────────────────────────────────────────────────────────────
+
+    async function copyLink() {
+      const btn = document.getElementById('btn-copy');
+      try {
+        await navigator.clipboard.writeText(_currentScanUrl);
+        const orig = btn.textContent;
+        btn.textContent = 'Copied!';
+        setTimeout(() => { btn.textContent = orig; }, 1800);
+      } catch {
+        showToast('Could not copy — try manually');
+      }
+    }
+
+    // ── Add another ───────────────────────────────────────────────────────────
+
+    document.getElementById('btn-another').addEventListener('click', () => {
+      document.getElementById('success-card').style.display = 'none';
+      document.getElementById('form-wrap').style.display    = '';
+      // Reset NFC button state for next asset
+      const nfcBtn = document.getElementById('btn-nfc');
+      nfcBtn.disabled = false;
+      nfcBtn.textContent = 'Write NFC Tag';
+      nfcBtn.style.background = '';
+      document.getElementById('pair-hint').textContent = 'Scan this QR code with any phone, or write it to an NFC tag';
+      resetForm(false);
+      document.getElementById('name').focus();
+    });
+
+    // ── Helpers ───────────────────────────────────────────────────────────────
+
+    function resetForm(keepSticky) {
+      const tagIdEl = document.getElementById('tag_id');
+      if (tagIdEl) tagIdEl.value = '';
+      document.getElementById('name').value   = '';
+      document.getElementById('notes').value  = '';
+      if (!keepSticky) {
+        document.getElementById('asset_type_id').value = '';
+        document.getElementById('location').value      = 'Main Warehouse';
+      }
+      clearErrors();
+    }
+
+    function clearErrors() {
+      ['tag_id', 'type', 'name'].forEach(id => {
+        const el = document.getElementById(`err-${id}`);
+        if (el) { el.textContent = ''; el.classList.remove('visible'); }
+      });
+      document.getElementById('tag_id')?.classList.remove('error');
+      document.getElementById('asset_type_id')?.classList.remove('error');
+      document.getElementById('name')?.classList.remove('error');
+    }
+
+    function showError(field, msg) {
+      const el = document.getElementById(`err-${field}`);
+      if (el) { el.textContent = msg; el.classList.add('visible'); }
+      const input = document.getElementById(field === 'type' ? 'asset_type_id' : field);
+      input?.classList.add('error');
+    }
+
+    function showToast(msg) {
+      const t  = document.getElementById('toast');
+      const tm = document.getElementById('toast-msg');
+      tm.textContent = msg;
+      t.classList.add('show');
+      setTimeout(() => t.classList.remove('show'), 2600);
+    }
+
+
+
+    // ── Enter key submits ─────────────────────────────────────────────────────
+
+    document.getElementById('form-card').addEventListener('keydown', e => {
+      if (e.key === 'Enter' && e.target.tagName !== 'TEXTAREA') {
+        e.preventDefault();
+        submit();
+      }
+    });
+
+    // ── Manager nav ───────────────────────────────────────────────────────────
+    (async () => {
+      const LOCK = `<svg width="12" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>`;
+      const CHEV = `<svg width="9" height="5" viewBox="0 0 9 5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M1 1l3.5 3L8 1"/></svg>`;
+      const ICONS = {
+        add:     `<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="3"/><line x1="12" y1="8" x2="12" y2="16"/><line x1="8" y1="12" x2="16" y2="12"/></svg>`,
+        types:   `<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>`,
+        archive: `<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="21 8 21 21 3 21 3 8"/><rect x="1" y="3" width="22" height="5"/><line x1="10" y1="12" x2="14" y2="12"/></svg>`,
+        key:     `<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="7.5" cy="15.5" r="5.5"/><path d="M21 2l-9.6 9.6"/><path d="M15.5 7.5l3 3L22 7l-3-3"/></svg>`,
+        lock:    `<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>`,
+        reset:   `<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/><path d="M10 11v6"/><path d="M14 11v6"/><path d="M9 6V4a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2"/></svg>`,
+      };
+      const wrap = document.getElementById('manager-nav');
+      if (!wrap) return;
+      let unlocked = false;
+      try { unlocked = (await fetch('/api/session').then(r => r.json())).managerUnlocked; } catch {}
+      if (!unlocked) {
+        const next = encodeURIComponent(location.pathname);
+        wrap.innerHTML = `<a href="/manager/login?next=${next}" class="mgr-pill">${LOCK} Manager</a>`;
+        return;
+      }
+      const p = location.pathname;
+      const isActive = h => (h.includes('/assets') ? p.startsWith('/manager/assets') : p === h) ? ' mgr-item-active' : '';
+      const nav = (h, label, desc, icon, delay) =>
+        `<a href="${h}" class="mgr-item${isActive(h)}" style="--mgr-delay:${delay}s">
+          <span class="mgr-item-icon">${icon}</span>
+          <span class="mgr-item-body">
+            <span class="mgr-item-label">${label}</span>
+            <span class="mgr-item-desc">${desc}</span>
+          </span>
+        </a>`;
+      wrap.innerHTML = `
+        <button class="mgr-pill mgr-pill-active" id="mgr-btn">${LOCK} Manager ${CHEV}</button>
+        <div class="mgr-menu" id="mgr-menu">
+          <div class="mgr-header">
+            <span class="mgr-header-label">Manager</span>
+            <span class="mgr-header-status"><span class="mgr-status-dot"></span>Unlocked</span>
+          </div>
+          ${nav('/manager/assets/add', 'Add Asset',   'Register a new asset',    ICONS.add,     0.04)}
+          ${nav('/manager/types',      'Asset Types',  'Manage asset categories', ICONS.types,   0.08)}
+          ${nav('/manager/retired',    'Retired',      'Decommissioned assets',   ICONS.archive, 0.12)}
+          <div class="mgr-divider"></div>
+          ${nav('/manager/change-pin', 'Change PIN',   'Update manager PIN',        ICONS.key,     0.16)}
+          ${nav('/manager/reset',      'Reset Data',   'Wipe all assets & history', ICONS.reset,   0.20)}
+          <button class="mgr-item mgr-lock-btn" id="mgr-lock" style="--mgr-delay:0.24s">
+            <span class="mgr-item-icon">${ICONS.lock}</span>
+            <span class="mgr-item-body">
+              <span class="mgr-item-label">Lock</span>
+              <span class="mgr-item-desc">End manager session</span>
+            </span>
+          </button>
+        </div>`;
+      const btn  = document.getElementById('mgr-btn');
+      const menu = document.getElementById('mgr-menu');
+      btn.addEventListener('click', e => { e.stopPropagation(); menu.classList.toggle('mgr-open'); });
+      document.addEventListener('click', () => menu.classList.remove('mgr-open'));
+      document.getElementById('mgr-lock').addEventListener('click', async () => {
+        await fetch('/manager/lock', { method: 'POST' });
+        location.href = '/dashboard';
+      });
+    })();
+
+    loadTypes();
+  </script>
+</body>
+</html>

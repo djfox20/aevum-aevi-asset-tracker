@@ -1,0 +1,483 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#e11f23">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <title>Change PIN · Aevum Aevi</title>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --primary:  #e11f23;
+      --bg:       #0d0d0f;
+      --surface:  #1c1c22;
+      --surface2: #26262e;
+      --border:   #2e2e38;
+      --text:     #f0f0f5;
+      --muted:    #78788c;
+      --green:    #34d399;
+      --red:      #f87171;
+      --blue:     #60a5fa;
+    }
+
+    html, body {
+      height: 100%;
+      background: var(--bg);
+      color: var(--text);
+      font-family: 'Outfit', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    body {
+      min-height: 100dvh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* ── Brand bar ──────────────────────────────────── */
+    .brand-bar {
+      height: 4px;
+      background: var(--primary);
+    }
+
+    /* ── Site header ────────────────────────────────── */
+    .site-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      padding: 20px 24px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .site-header-left { display: flex; align-items: center; gap: 22px; min-width: 0; }
+
+    .site-wordmark {
+      font-size: 15px;
+      font-weight: 700;
+      letter-spacing: 0.02em;
+      color: var(--text);
+      white-space: nowrap;
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      text-decoration: none;
+    }
+
+    .wordmark-mark {
+      width: 26px;
+      height: 26px;
+      background: var(--primary);
+      border-radius: 7px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .site-nav { display: flex; gap: 2px; }
+
+    .site-nav-link {
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--muted);
+      text-decoration: none;
+      padding: 6px 11px;
+      border-radius: 8px;
+      transition: color 0.15s, background 0.15s;
+    }
+
+    .site-nav-link:hover { color: var(--text); background: rgba(255,255,255,0.06); }
+
+    .site-header-right { display: flex; align-items: center; gap: 12px; flex-shrink: 0; }
+
+    #manager-nav { position: relative; flex-shrink: 0; }
+
+    /* ── Centered keypad area ───────────────────────── */
+    .pin-area {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+    }
+
+    /* ── Header ──────────────────────────────────────── */
+    .header {
+      text-align: center;
+      margin-bottom: 40px;
+    }
+
+    .wordmark {
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 12px;
+    }
+
+    .title {
+      font-size: 22px;
+      font-weight: 700;
+      margin-bottom: 4px;
+      transition: opacity 0.2s;
+    }
+
+    .subtitle {
+      font-size: 14px;
+      color: var(--muted);
+      min-height: 20px;
+      transition: color 0.2s;
+    }
+
+    .subtitle.error { color: var(--red); }
+
+    /* ── Step indicator ──────────────────────────────── */
+    .steps {
+      display: flex;
+      gap: 6px;
+      margin-bottom: 6px;
+      justify-content: center;
+    }
+
+    .step-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--border);
+      transition: background 0.2s;
+    }
+
+    .step-dot.active { background: var(--blue); }
+    .step-dot.done   { background: var(--green); }
+
+    /* ── Dots ────────────────────────────────────────── */
+    .dots {
+      display: flex;
+      gap: 14px;
+      margin-bottom: 44px;
+      justify-content: center;
+    }
+
+    .dot {
+      width: 14px;
+      height: 14px;
+      border-radius: 50%;
+      border: 2px solid var(--border);
+      background: transparent;
+      transition: background 0.15s, border-color 0.15s;
+    }
+
+    .dot.filled  { background: var(--text);  border-color: var(--text);  }
+    .dot.success { background: var(--green); border-color: var(--green); }
+    .dot.error   { background: var(--red);   border-color: var(--red);   }
+
+    .dots.shake { animation: shake 0.45s ease; }
+
+    @keyframes shake {
+      0%,100% { transform: translateX(0); }
+      15%     { transform: translateX(-10px); }
+      30%     { transform: translateX(10px); }
+      45%     { transform: translateX(-8px); }
+      60%     { transform: translateX(8px); }
+      75%     { transform: translateX(-4px); }
+      90%     { transform: translateX(4px); }
+    }
+
+    /* ── Keypad ──────────────────────────────────────── */
+    .pad {
+      display: grid;
+      grid-template-columns: repeat(3, 76px);
+      gap: 14px;
+    }
+
+    .key {
+      width: 76px;
+      height: 76px;
+      border-radius: 50%;
+      border: none;
+      background: var(--surface);
+      color: var(--text);
+      font-size: 26px;
+      font-weight: 400;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: background 0.1s, transform 0.08s;
+      -webkit-tap-highlight-color: transparent;
+      user-select: none;
+    }
+
+    .key:active {
+      background: var(--surface2);
+      transform: scale(0.92);
+    }
+
+    .key.key-back {
+      background: transparent;
+      color: var(--muted);
+      font-size: 22px;
+    }
+
+    .key.key-back:active { background: transparent; color: var(--text); }
+
+    .key-spacer { width: 76px; height: 76px; }
+
+    .pin-ui { display: flex; flex-direction: column; align-items: center; }
+
+    /* ── Success state ───────────────────────────────── */
+    .success-screen {
+      text-align: center;
+      display: none;
+    }
+
+    .success-icon {
+      font-size: 52px;
+      margin-bottom: 16px;
+    }
+
+    .success-title {
+      font-size: 22px;
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+
+    .success-sub {
+      font-size: 14px;
+      color: var(--muted);
+      margin-bottom: 32px;
+    }
+
+    .lock-link {
+      display: inline-block;
+      font-size: 14px;
+      color: var(--muted);
+      text-decoration: none;
+      padding: 10px 20px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      transition: color 0.15s, border-color 0.15s;
+    }
+
+    .lock-link:hover { color: var(--text); border-color: var(--muted); }
+
+    /* ── Default PIN warning ─────────────────────── */
+    .default-pin-warning {
+      display: none;
+      background: rgba(248, 113, 113, 0.1);
+      border: 1px solid rgba(248, 113, 113, 0.25);
+      border-radius: 10px;
+      padding: 14px 18px;
+      margin-bottom: 24px;
+      text-align: center;
+      max-width: 320px;
+    }
+    .default-pin-warning.visible { display: block; }
+    .default-pin-warning-icon { font-size: 20px; margin-bottom: 6px; }
+    .default-pin-warning-title { font-size: 14px; font-weight: 700; color: var(--red); margin-bottom: 4px; }
+    .default-pin-warning-text { font-size: 13px; color: var(--muted); line-height: 1.4; }
+  </style>
+  <link rel="stylesheet" href="/manager/manager-theme.css">
+</head>
+<body>
+  <div class="brand-bar"></div>
+  <div class="site-header">
+    <div class="site-header-left">
+      <a href="/dashboard" class="site-wordmark">
+        <div class="wordmark-mark">
+          <svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="white" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="1.5" y="5" width="11" height="7.5" rx="1.5"/>
+            <path d="M4.5 5V3.5a2.5 2.5 0 0 1 5 0V5"/>
+          </svg>
+        </div>
+        <span>Aevum Aevi</span>
+      </a>
+      <nav class="site-nav">
+        <a href="/dashboard" class="site-nav-link">Dashboard</a>
+        <a href="/activity"  class="site-nav-link">Activity</a>
+        <a href="/report"    class="site-nav-link">Report</a>
+      </nav>
+    </div>
+    <div class="site-header-right">
+      <div id="manager-nav"></div>
+    </div>
+  </div>
+
+  <div class="pin-area">
+    <div class="pin-ui" id="pin-ui">
+      <div class="default-pin-warning" id="default-warning">
+        <div class="default-pin-warning-icon">⚠</div>
+        <div class="default-pin-warning-title">Default PIN detected</div>
+        <div class="default-pin-warning-text">You're using the factory PIN (1234). Please set a new one before continuing.</div>
+      </div>
+      <div class="header">
+        <div class="wordmark">Aevum Aevi</div>
+        <div class="steps">
+        <span class="step-dot active" id="sd0"></span>
+        <span class="step-dot"        id="sd1"></span>
+      </div>
+      <div class="title" id="title">Enter new PIN</div>
+      <div class="subtitle" id="subtitle">&nbsp;</div>
+    </div>
+
+    <div class="dots" id="dots">
+      <span class="dot" id="d0"></span>
+      <span class="dot" id="d1"></span>
+      <span class="dot" id="d2"></span>
+      <span class="dot" id="d3"></span>
+    </div>
+
+    <div class="pad">
+      <button class="key" data-k="1">1</button>
+      <button class="key" data-k="2">2</button>
+      <button class="key" data-k="3">3</button>
+      <button class="key" data-k="4">4</button>
+      <button class="key" data-k="5">5</button>
+      <button class="key" data-k="6">6</button>
+      <button class="key" data-k="7">7</button>
+      <button class="key" data-k="8">8</button>
+      <button class="key" data-k="9">9</button>
+      <span class="key-spacer"></span>
+      <button class="key" data-k="0">0</button>
+      <button class="key key-back" data-k="back" aria-label="Backspace">⌫</button>
+    </div>
+  </div>
+
+  <div class="success-screen" id="success-screen">
+    <div class="success-icon">✓</div>
+    <div class="success-title">PIN updated</div>
+    <div class="success-sub">Your new PIN is now active.</div>
+    <a class="lock-link" id="success-link" href="/dashboard">Back to dashboard</a>
+  </div>
+  </div><!-- /.pin-area -->
+
+  <script>
+    // Step 1 = enter new PIN, Step 2 = confirm
+    let step    = 1;
+    let newPin  = '';
+    let pin     = '';
+    let busy    = false;
+
+    const dotsEl     = document.getElementById('dots');
+    const titleEl    = document.getElementById('title');
+    const subtitleEl = document.getElementById('subtitle');
+    const dotEls     = [0,1,2,3].map(i => document.getElementById(`d${i}`));
+    const stepDots   = [document.getElementById('sd0'), document.getElementById('sd1')];
+
+    function updateDots() {
+      dotEls.forEach((d, i) => {
+        d.classList.toggle('filled', i < pin.length);
+        d.classList.remove('error', 'success');
+      });
+    }
+
+    function setStepIndicator(active) {
+      stepDots.forEach((s, i) => {
+        s.classList.remove('active', 'done');
+        if (i < active - 1)     s.classList.add('done');
+        else if (i === active - 1) s.classList.add('active');
+      });
+    }
+
+    function shakeWith(msg, afterFn) {
+      dotEls.forEach(d => { d.classList.remove('filled'); d.classList.add('error'); });
+      subtitleEl.textContent = msg;
+      subtitleEl.classList.add('error');
+      dotsEl.classList.add('shake');
+      dotsEl.addEventListener('animationend', () => {
+        dotsEl.classList.remove('shake');
+        dotEls.forEach(d => d.classList.remove('error'));
+        subtitleEl.textContent = '\u00a0';
+        subtitleEl.classList.remove('error');
+        pin = '';
+        updateDots();
+        busy = false;
+        afterFn?.();
+      }, { once: true });
+    }
+
+    async function onFourDigits() {
+      if (step === 1) {
+        newPin = pin;
+        pin = '';
+        step = 2;
+        titleEl.textContent = 'Confirm new PIN';
+        setStepIndicator(2);
+        updateDots();
+        return;
+      }
+
+      // Step 2 — confirm
+      if (pin !== newPin) {
+        shakeWith("PINs don't match", () => {
+          step = 1;
+          newPin = '';
+          titleEl.textContent = 'Enter new PIN';
+          setStepIndicator(1);
+        });
+        return;
+      }
+
+      // Submit
+      busy = true;
+      dotEls.forEach(d => { d.classList.remove('filled'); d.classList.add('success'); });
+      try {
+        const res = await fetch('/manager/change-pin', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ pin: newPin }),
+        });
+        if (res.ok) {
+          setTimeout(() => {
+            document.getElementById('pin-ui').style.display = 'none';
+            document.getElementById('success-screen').style.display = 'block';
+          }, 400);
+        } else {
+          shakeWith('Something went wrong');
+        }
+      } catch {
+        shakeWith('Connection error');
+      }
+    }
+
+    function pressKey(k) {
+      if (busy) return;
+      if (k === 'back') { pin = pin.slice(0, -1); updateDots(); return; }
+      if (pin.length >= 4) return;
+      pin += k;
+      updateDots();
+      if (pin.length === 4) onFourDigits();
+    }
+
+    document.querySelector('.pad').addEventListener('click', e => {
+      const key = e.target.closest('[data-k]');
+      if (key) pressKey(key.dataset.k);
+    });
+
+    document.addEventListener('keydown', e => {
+      if (e.key >= '0' && e.key <= '9') pressKey(e.key);
+      if (e.key === 'Backspace') pressKey('back');
+    });
+
+    // Show warning if redirected from default PIN
+    const _params = new URLSearchParams(location.search);
+    if (_params.get('default') === '1') {
+      document.getElementById('default-warning').classList.add('visible');
+    }
+    // If a next URL was passed, use it for the success link
+    const _next = _params.get('next');
+    if (_next) {
+      const link = document.getElementById('success-link');
+      link.href = _next;
+      link.textContent = 'Continue →';
+    }
+  </script>
+</body>
+</html>

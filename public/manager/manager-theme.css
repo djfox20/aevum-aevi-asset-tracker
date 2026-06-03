@@ -1,0 +1,884 @@
+/* ══════════════════════════════════════════════════════════════
+   Aevum Aevi - Manager Theme
+   Accessibility-optimised for senior staff
+
+   Demo brand palette:
+     Primary red  #e11f23
+     White        #ffffff
+     Dark text    #313131
+   ══════════════════════════════════════════════════════════════ */
+
+/* ── CSS variable overrides ──────────────────────────────────
+   These override the dark-theme :root values declared in each
+   page's inline <style> block.                                */
+:root {
+  --bg:       #ffffff;
+  --surface:  #f0f0f0;   /* stronger surface contrast */
+  --surface2: #e4e4e4;
+  --border:   #b8b8b8;   /* darker — inputs and cards clearly visible */
+  --text:     #1e1e1e;   /* near-black for maximum contrast */
+  --muted:    #525252;
+  --red:      #b91c1c;
+  --blue:     #c0181b;   /* maps --blue to the primary action colour */
+  --primary:  #e11f23;
+  --green:    #15803d;
+  --orange:   #b84d00;
+  --radius:   14px;
+}
+
+/* Force light color scheme so browser UI (scrollbars, date pickers) goes light */
+html { color-scheme: light; }
+
+/* ── Reduced motion — vestibular / motion sensitivity ────── */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+  .spinner {
+    animation: none !important;
+    border-top-color: var(--primary) !important;
+    opacity: 0.6;
+  }
+}
+
+html, body {
+  background: var(--bg);
+  color: var(--text);
+  font-size: 20px;  /* larger for senior staff readability */
+  line-height: 1.6;
+}
+
+/* ── Focus indicators — high visibility (WCAG AA) ───────────
+   3 px outline in primary red; works on both light + dark items */
+*:focus-visible {
+  outline: 3px solid var(--primary) !important;
+  outline-offset: 3px;
+}
+
+/* ══════════════════════════════════════════════════════════════
+   NAVIGATION
+   ══════════════════════════════════════════════════════════════ */
+
+header,
+.site-header { border-color: var(--border) !important; }
+
+.wordmark,
+.site-wordmark {
+  color: var(--text) !important;
+  font-size: 15px !important;
+  display: flex !important;
+  align-items: center !important;
+  gap: 9px !important;
+  text-decoration: none !important;
+}
+
+.wordmark-mark {
+  width: 26px !important;
+  height: 26px !important;
+  background: var(--primary) !important;
+  border-radius: 7px !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  flex-shrink: 0 !important;
+}
+
+/* Inline-style `color: var(--text)` already resolves correctly,
+   but hover states use rgba(255,255,255,…) which is invisible on white. */
+.nav-link,
+.site-nav-link {
+  font-size: 15px !important;
+  font-weight: 600 !important;
+  color: #555 !important;
+  min-height: 44px !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  padding: 10px 13px !important;
+}
+
+.nav-link:hover,
+.site-nav-link:hover {
+  color: var(--text) !important;
+  background: rgba(0, 0, 0, 0.06) !important;
+}
+
+.nav-link.active,
+.site-nav-link.active {
+  color: var(--text) !important;
+  background: rgba(0, 0, 0, 0.07) !important;
+  box-shadow: inset 0 -2px 0 var(--primary) !important;
+}
+
+/* ── Manager nav pill & dropdown ─────────────────────────── */
+.mgr-pill {
+  color: var(--text) !important;
+  background: #fff !important;
+  border-color: var(--border) !important;
+  font-size: 14px !important;
+  font-weight: 600 !important;
+  padding: 7px 13px !important;
+  min-height: 38px !important;
+  border-radius: 9px !important;
+}
+
+.mgr-pill:hover,
+.mgr-pill-active {
+  color: var(--primary) !important;
+  border-color: var(--primary) !important;
+  background: rgba(225, 31, 35, 0.04) !important;
+}
+
+/* Light overrides — base CSS uses dark #1c1c22 bg */
+.mgr-menu {
+  background: #ffffff !important;
+  border: 1px solid var(--border) !important;
+  box-shadow: 0 12px 36px rgba(0, 0, 0, 0.12), 0 2px 8px rgba(0, 0, 0, 0.06) !important;
+}
+
+/* Header strip */
+.mgr-header {
+  border-bottom-color: var(--border) !important;
+}
+.mgr-header-label { color: var(--muted) !important; }
+.mgr-header-status { color: var(--green) !important; }
+.mgr-status-dot    { background: var(--green) !important; box-shadow: 0 0 5px var(--green) !important; }
+
+/* Items */
+.mgr-item {
+  color: var(--text) !important;
+  font-size: 15px !important;
+  border-radius: 9px !important;
+}
+.mgr-item:hover { background: rgba(0, 0, 0, 0.04) !important; }
+
+/* Active item — keep red left accent, lighten the bg tint */
+.mgr-item-active {
+  background: rgba(225, 31, 35, 0.06) !important;
+  box-shadow: inset 3px 0 0 var(--primary) !important;
+}
+.mgr-item-active:hover { background: rgba(225, 31, 35, 0.09) !important; }
+
+/* Icon boxes */
+.mgr-item-icon {
+  background: rgba(0, 0, 0, 0.04) !important;
+  border-color: var(--border) !important;
+  color: var(--muted) !important;
+}
+.mgr-item:hover .mgr-item-icon {
+  background: rgba(0, 0, 0, 0.07) !important;
+  border-color: rgba(0, 0, 0, 0.14) !important;
+  color: var(--text) !important;
+}
+.mgr-item-active .mgr-item-icon {
+  background: rgba(225, 31, 35, 0.10) !important;
+  border-color: rgba(225, 31, 35, 0.20) !important;
+  color: var(--primary) !important;
+}
+
+.mgr-item-label { font-size: 15px !important; font-weight: 600 !important; color: var(--text) !important; }
+.mgr-item-desc  { font-size: 13px !important; color: var(--muted) !important; }
+.mgr-divider    { background: var(--border) !important; }
+
+/* Lock button */
+.mgr-lock-btn .mgr-item-icon {
+  background: rgba(220, 38, 38, 0.06) !important;
+  border-color: rgba(220, 38, 38, 0.14) !important;
+  color: var(--red) !important;
+}
+.mgr-lock-btn:hover { background: rgba(220, 38, 38, 0.05) !important; }
+.mgr-lock-btn:hover .mgr-item-icon {
+  background: rgba(220, 38, 38, 0.12) !important;
+  border-color: rgba(220, 38, 38, 0.24) !important;
+  color: var(--red) !important;
+}
+
+/* ══════════════════════════════════════════════════════════════
+   PAGE HEADINGS
+   ══════════════════════════════════════════════════════════════ */
+.page-heading h1,
+.page-heading-row h1    { font-size: 30px !important; }
+
+.page-heading p,
+.page-heading-row p     { font-size: 17px !important; color: var(--muted) !important; }
+
+/* Asset detail headings */
+.asset-heading h1       { font-size: 28px !important; }
+.asset-subhead          { font-size: 16px !important; color: var(--muted) !important; }
+
+/* ══════════════════════════════════════════════════════════════
+   FORM ELEMENTS
+   ══════════════════════════════════════════════════════════════ */
+
+/* Labels — visible, non-caps, larger */
+.field label {
+  font-size: 17px !important;
+  font-weight: 700 !important;
+  color: var(--text) !important;
+  text-transform: none !important;
+  letter-spacing: 0 !important;
+}
+
+.optional {
+  font-size: 11px !important;
+  color: #888 !important;
+  border-color: #ccc !important;
+}
+
+.field-error { font-size: 14px !important; }
+
+/* Inputs, selects, textareas */
+input,
+select,
+textarea {
+  background: #ffffff !important;
+  border-color: var(--border) !important;
+  color: var(--text) !important;
+  font-size: 16px !important;
+  min-height: 52px !important;
+  padding: 14px 16px !important;
+}
+
+input::placeholder,
+textarea::placeholder { color: #aaa !important; opacity: 1 !important; }
+
+input:focus,
+select:focus,
+textarea:focus {
+  border-color: var(--primary) !important;
+  box-shadow: 0 0 0 3px rgba(225, 31, 35, 0.15) !important;
+  outline: none !important;
+}
+
+input.error,
+select.error,
+textarea.error { border-color: var(--red) !important; }
+
+textarea { min-height: 96px !important; }
+
+/* Select dropdown arrow in muted gray for light bg */
+select {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%235e5e5e' stroke-width='1.5' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") !important;
+  background-repeat: no-repeat !important;
+  background-position: right 14px center !important;
+  background-size: 12px 8px !important;
+  background-color: #ffffff !important;
+  padding-right: 36px !important;
+}
+
+/* ── Form / detail card ──────────────────────────────────── */
+.form-card,
+.table-wrap,
+.detail-card,
+.scan-list {
+  background: var(--surface) !important;
+  border-color: var(--border) !important;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.09) !important;
+}
+
+.divider { background: var(--border) !important; }
+
+/* Detail rows inside asset-detail */
+.detail-row { border-color: var(--border) !important; }
+
+.detail-key {
+  font-size: 13px !important;
+  text-transform: none !important;
+  letter-spacing: 0 !important;
+  color: var(--muted) !important;
+}
+
+.detail-val { font-size: 16px !important; }
+.detail-val.mono { font-size: 14px !important; }
+
+/* Section label */
+.section-label {
+  font-size: 13px !important;
+  text-transform: none !important;
+  letter-spacing: 0 !important;
+  color: var(--muted) !important;
+}
+
+/* ══════════════════════════════════════════════════════════════
+   BUTTONS - larger touch targets, red primary
+   ══════════════════════════════════════════════════════════════ */
+
+/* Primary action buttons (was blue) */
+.btn-submit,
+.btn-save,
+.btn-new {
+  background: var(--primary) !important;
+  color: #ffffff !important;         /* was #0a0a0f — needs white on red */
+  min-height: 56px !important;
+  font-size: 18px !important;
+  font-weight: 700 !important;
+}
+
+.btn-submit:hover,
+.btn-save:hover,
+.btn-new:hover { opacity: 0.88 !important; }
+
+.btn-submit:disabled,
+.btn-save:disabled { opacity: 0.45 !important; }
+
+/* Secondary / ghost buttons */
+.btn-cancel,
+.btn-another {
+  background: #ffffff !important;
+  color: var(--text) !important;
+  border-color: var(--border) !important;
+  min-height: 56px !important;
+  font-size: 18px !important;
+}
+
+.btn-cancel:hover,
+.btn-another:hover {
+  background: var(--surface2) !important;
+  border-color: #999 !important;
+}
+
+/* Success scan link */
+.btn-scan {
+  background: var(--green) !important;
+  color: #ffffff !important;
+  min-height: 52px !important;
+  font-size: 16px !important;
+}
+
+/* Retire button — subtle danger */
+.btn-retire {
+  border-color: rgba(200, 25, 25, 0.3) !important;
+  color: var(--red) !important;
+  font-size: 14px !important;
+  background: transparent !important;
+  min-height: 44px !important;
+}
+
+.btn-retire:hover {
+  background: rgba(200, 25, 25, 0.06) !important;
+  border-color: var(--red) !important;
+}
+
+/* Upload photo button */
+.btn-upload-photo {
+  color: var(--primary) !important;
+  border-color: var(--border) !important;
+  font-size: 14px !important;
+  min-height: 40px !important;
+}
+
+/* ══════════════════════════════════════════════════════════════
+   PIN KEYPAD — much bigger keys for easy tapping
+   ══════════════════════════════════════════════════════════════ */
+
+.pad {
+  gap: 18px !important;
+  grid-template-columns: repeat(3, 100px) !important;
+}
+
+.key {
+  width: 100px !important;
+  height: 100px !important;
+  font-size: 34px !important;
+  font-weight: 500 !important;
+  background: var(--surface) !important;
+  color: var(--text) !important;
+  border: 2px solid var(--border) !important;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.08) !important;
+}
+
+.key:active {
+  background: var(--surface2) !important;
+  border-color: var(--primary) !important;
+}
+
+.key.key-back {
+  background: transparent !important;
+  border-color: transparent !important;
+  color: var(--muted) !important;
+  font-size: 28px !important;
+  box-shadow: none !important;
+}
+
+.key.key-back:active {
+  background: transparent !important;
+  color: var(--text) !important;
+}
+
+.key-spacer { width: 100px !important; height: 100px !important; }
+
+/* ── PIN entry dots ──────────────────────────────────────── */
+.dot {
+  width: 18px !important;
+  height: 18px !important;
+  border-color: var(--border) !important;
+}
+
+.dot.filled  { background: var(--text)  !important; border-color: var(--text)  !important; }
+.dot.error   { background: var(--red)   !important; border-color: var(--red)   !important; }
+.dot.success { background: var(--green) !important; border-color: var(--green) !important; }
+
+/* ── PIN header text ─────────────────────────────────────── */
+.title    { font-size: 30px !important; color: var(--text) !important; }
+.subtitle { font-size: 19px !important; color: var(--muted) !important; }
+.subtitle.error { color: var(--red) !important; }
+
+/* Wordmark on PIN / change-pin page */
+.header .wordmark { font-size: 14px !important; color: var(--muted) !important; }
+
+/* ── Step indicator dots (change-pin) ────────────────────── */
+.step-dot         { background: var(--border)  !important; }
+.step-dot.active  { background: var(--primary) !important; }
+.step-dot.done    { background: var(--green)   !important; }
+
+/* ── Change-pin success screen ───────────────────────────── */
+.success-screen .success-title  { font-size: 26px !important; color: var(--text) !important; }
+.success-screen .success-sub    { font-size: 16px !important; color: var(--muted) !important; }
+.lock-link {
+  color: var(--text) !important;
+  border-color: var(--border) !important;
+  font-size: 16px !important;
+  min-height: 48px !important;
+  display: inline-flex !important;
+  align-items: center !important;
+}
+.lock-link:hover { color: var(--primary) !important; border-color: var(--primary) !important; }
+
+/* ══════════════════════════════════════════════════════════════
+   TABLE (retired assets)
+   ══════════════════════════════════════════════════════════════ */
+
+thead th {
+  font-size: 13px !important;
+  text-transform: none !important;
+  letter-spacing: 0 !important;
+  color: var(--muted) !important;
+  background: var(--surface) !important;
+  padding: 16px 20px !important;
+}
+
+td { font-size: 17px !important; padding: 18px 20px !important; }
+
+.asset-name  { font-size: 19px !important; }
+.asset-type  { font-size: 15px !important; color: var(--muted) !important; }
+.reason-text { font-size: 16px !important; color: var(--muted) !important; }
+
+/* Override rgba(255,255,255,0.025) row hover → light gray */
+tbody tr:hover { background: rgba(0, 0, 0, 0.03) !important; }
+
+.detail-link {
+  width: 40px !important;
+  height: 40px !important;
+  font-size: 18px !important;
+  color: var(--muted) !important;
+  border: 1px solid var(--border) !important;
+  border-radius: 8px !important;
+}
+
+.detail-link:hover {
+  background: var(--surface2) !important;
+  color: var(--text) !important;
+}
+
+.tag-id { color: var(--muted) !important; opacity: 0.75 !important; }
+
+/* ══════════════════════════════════════════════════════════════
+   TYPE CARDS
+   ══════════════════════════════════════════════════════════════ */
+
+.type-card {
+  background: var(--surface) !important;
+  border-color: var(--border) !important;
+}
+
+.type-card:hover { border-color: var(--primary) !important; }
+
+.type-name { font-size: 18px !important; }
+.type-size { font-size: 14px !important; color: var(--primary) !important; }
+.type-desc { font-size: 15px !important; }
+.type-desc.empty { color: var(--border) !important; }
+.type-card-footer { border-color: var(--border) !important; }
+.asset-count { font-size: 15px !important; }
+.asset-count strong { color: var(--text) !important; }
+
+.edit-btn {
+  font-size: 14px !important;
+  font-weight: 700 !important;
+  color: var(--primary) !important;
+  padding: 8px 12px !important;
+  border: 1px solid var(--border) !important;
+  border-radius: 8px !important;
+  min-height: 38px !important;
+}
+
+.edit-btn:hover {
+  background: rgba(225, 31, 35, 0.07) !important;
+  color: var(--primary) !important;
+}
+
+.empty-state {
+  font-size: 16px !important;
+  color: var(--muted) !important;
+  border-color: var(--border) !important;
+}
+
+/* ══════════════════════════════════════════════════════════════
+   MODAL
+   ══════════════════════════════════════════════════════════════ */
+
+.modal-overlay { background: rgba(0, 0, 0, 0.4) !important; }
+
+.modal {
+  background: #ffffff !important;
+  border-color: var(--border) !important;
+  box-shadow: 0 12px 48px rgba(0, 0, 0, 0.18) !important;
+}
+
+.modal-title   { font-size: 21px !important; }
+.modal-close {
+  background: var(--surface2) !important;
+  color: var(--text) !important;
+  width: 36px !important;
+  height: 36px !important;
+  font-size: 22px !important;
+}
+
+.modal-close:hover {
+  background: var(--border) !important;
+  color: var(--text) !important;
+}
+
+/* ══════════════════════════════════════════════════════════════
+   SUCCESS CARD (add-asset)
+   ══════════════════════════════════════════════════════════════ */
+
+#success-card {
+  background: var(--surface) !important;
+  border-color: var(--border) !important;
+}
+
+.success-icon {
+  width: 56px !important;
+  height: 56px !important;
+  font-size: 26px !important;
+  background: rgba(21, 128, 61, 0.12) !important;
+  color: var(--green) !important;
+}
+
+.success-name  { font-size: 22px !important; }
+.success-type  { font-size: 16px !important; color: var(--muted) !important; }
+
+.success-meta {
+  background: #ffffff !important;
+  border-color: var(--border) !important;
+}
+
+.meta-key { font-size: 15px !important; color: var(--muted) !important; }
+.meta-val { font-size: 15px !important; }
+
+/* ══════════════════════════════════════════════════════════════
+   QUICK-ADD TOGGLE (add-asset)
+   ══════════════════════════════════════════════════════════════ */
+
+.toggle-row {
+  background: var(--surface) !important;
+  border-color: var(--border) !important;
+  min-height: 72px !important;
+}
+
+.toggle-row:hover { background: var(--surface2) !important; }
+
+.toggle-label { font-size: 17px !important; color: var(--text) !important; }
+.toggle-sub   { font-size: 14px !important; color: var(--muted) !important; }
+
+.toggle-switch {
+  width: 52px !important;
+  height: 30px !important;
+  border-radius: 15px !important;
+  background: #ccc !important;
+}
+
+.toggle-switch::after {
+  width: 24px !important;
+  height: 24px !important;
+  background: #ffffff !important;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.2) !important;
+}
+
+/* Override rgba(96,165,250,0.3) with a red tint */
+.toggle-switch.on { background: rgba(225, 31, 35, 0.25) !important; }
+
+/* --blue now resolves to the primary red, but ::after is also white for contrast */
+.toggle-switch.on::after {
+  transform: translateX(22px) !important;
+  background: var(--primary) !important;
+}
+
+/* ══════════════════════════════════════════════════════════════
+   SCAN EVENTS (asset-detail)
+   ══════════════════════════════════════════════════════════════ */
+
+.scan-event { border-color: var(--border) !important; }
+
+.event-action { font-size: 16px !important; }
+.event-time   { font-size: 13px !important; color: var(--muted) !important; }
+.event-notes  { font-size: 13px !important; color: var(--muted) !important; }
+
+/* Blue glow dot uses red glow to match brand */
+.event-dot.blue { box-shadow: 0 0 6px rgba(225, 31, 35, 0.45) !important; }
+
+.empty-history {
+  font-size: 16px !important;
+  color: var(--muted) !important;
+  background: var(--surface) !important;
+  border-color: var(--border) !important;
+}
+
+/* Asset-detail back link */
+.back-link { font-size: 15px !important; color: var(--muted) !important; }
+.back-link:hover { color: var(--primary) !important; }
+
+/* Status badge on light bg */
+.badge.available   { background: rgba(21, 128, 61, 0.10) !important; color: var(--green) !important; }
+.badge.checked-out { background: rgba(194, 87, 10, 0.10) !important; color: var(--orange) !important; }
+.badge.retired     { background: rgba(94, 94, 94, 0.10)  !important; color: var(--muted) !important; }
+
+/* ══════════════════════════════════════════════════════════════
+   SPINNER
+   ══════════════════════════════════════════════════════════════ */
+
+.spinner {
+  border-color: var(--border) !important;
+  border-top-color: var(--primary) !important;
+}
+
+/* ══════════════════════════════════════════════════════════════
+   TOAST (add-asset, types)
+   ══════════════════════════════════════════════════════════════ */
+
+/* Was hardcoded #1e1e26 */
+.toast {
+  background: #ffffff !important;
+  border-color: var(--border) !important;
+  color: var(--text) !important;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.14) !important;
+  font-size: 16px !important;
+}
+
+.toast-dot { background: var(--green) !important; }
+
+/* ══════════════════════════════════════════════════════════════
+   TABLE + PAGE STATE
+   ══════════════════════════════════════════════════════════════ */
+
+.table-state {
+  font-size: 16px !important;
+  color: var(--muted) !important;
+}
+
+/* ══════════════════════════════════════════════════════════════
+   RETIRE MODAL (asset-detail)
+   ══════════════════════════════════════════════════════════════ */
+
+/* Confirm retire button — red background needs white text */
+.btn-confirm-retire {
+  color: #ffffff !important;
+  min-height: 52px !important;
+  font-size: 16px !important;
+}
+
+/* Modal warning box — readable on white modal background */
+.modal-warning {
+  font-size: 15px !important;
+  background: rgba(200, 25, 25, 0.06) !important;
+  border-color: rgba(200, 25, 25, 0.2) !important;
+  color: var(--text) !important;
+}
+
+/* ══════════════════════════════════════════════════════════════
+   PHOTO (asset-detail)
+   ══════════════════════════════════════════════════════════════ */
+
+.asset-photo { background: var(--surface) !important; }
+
+.photo-placeholder {
+  background: var(--surface) !important;
+  border-color: var(--border) !important;
+  color: var(--muted) !important;
+  font-size: 15px !important;
+  height: 120px !important;
+}
+
+/* ══════════════════════════════════════════════════════════════
+   RESPONSIVE — medium screens (tablets, narrow desktops)
+   ══════════════════════════════════════════════════════════════ */
+
+@media (max-width: 900px) {
+  header {
+    flex-wrap: wrap !important;
+  }
+}
+
+/* ══════════════════════════════════════════════════════════════
+   RESPONSIVE — small screens (phones, narrow viewports)
+   ══════════════════════════════════════════════════════════════ */
+
+@media (max-width: 600px) {
+  header {
+    padding: 14px 16px !important;
+    gap: 10px !important;
+  }
+
+  .wordmark,
+  .site-wordmark {
+    display: none !important;
+  }
+
+  .header-left,
+  .site-header-left {
+    gap: 12px !important;
+  }
+
+  .site-header {
+    padding: 14px 16px !important;
+    gap: 10px !important;
+    flex-wrap: wrap !important;
+  }
+
+  .nav-link,
+  .site-nav-link {
+    font-size: 13px !important;
+    padding: 8px 10px !important;
+  }
+
+  /* Manager pill — compact on mobile */
+  .mgr-pill {
+    font-size: 13px !important;
+    padding: 6px 10px !important;
+    min-height: 34px !important;
+  }
+
+  .mgr-menu {
+    min-width: 220px !important;
+  }
+
+  /* Page content — tighter padding */
+  .page {
+    padding-left: 14px !important;
+    padding-right: 14px !important;
+    padding-bottom: 44px !important;
+  }
+
+  /* Page headings — responsive sizing */
+  .page-heading h1,
+  .page-heading-row h1 {
+    font-size: 24px !important;
+  }
+
+  .page-heading p,
+  .page-heading-row p {
+    font-size: 15px !important;
+  }
+
+  /* Form elements — slightly smaller on mobile */
+  input, select, textarea {
+    font-size: 15px !important;
+    min-height: 48px !important;
+    padding: 12px 14px !important;
+  }
+
+  .field label {
+    font-size: 15px !important;
+  }
+
+  /* Buttons — keep accessible but tighter */
+  .btn-submit, .btn-save, .btn-new,
+  .btn-cancel, .btn-another {
+    min-height: 50px !important;
+    font-size: 16px !important;
+  }
+
+  /* Tables — allow scroll on narrow screens */
+  .table-wrap {
+    overflow-x: auto !important;
+    -webkit-overflow-scrolling: touch !important;
+  }
+
+  td {
+    font-size: 15px !important;
+    padding: 14px 14px !important;
+  }
+
+  thead th {
+    font-size: 12px !important;
+    padding: 12px 14px !important;
+  }
+
+  /* Type cards — single column */
+  .type-grid {
+    grid-template-columns: 1fr !important;
+  }
+
+  /* PIN keypad — slightly smaller on tiny screens */
+  .pad {
+    grid-template-columns: repeat(3, 86px) !important;
+    gap: 14px !important;
+  }
+
+  .key {
+    width: 86px !important;
+    height: 86px !important;
+    font-size: 30px !important;
+  }
+
+  .key-spacer {
+    width: 86px !important;
+    height: 86px !important;
+  }
+}
+
+/* ══════════════════════════════════════════════════════════════
+   RESPONSIVE — very small screens (≤ 380px)
+   ══════════════════════════════════════════════════════════════ */
+
+@media (max-width: 380px) {
+  .nav-link,
+  .site-nav-link {
+    font-size: 12px !important;
+    padding: 6px 7px !important;
+  }
+
+  .mgr-pill {
+    font-size: 12px !important;
+    padding: 5px 8px !important;
+    gap: 4px !important;
+  }
+
+  .mgr-pill svg:first-child {
+    display: none !important;
+  }
+
+  .mgr-menu {
+    min-width: 200px !important;
+    right: -8px !important;
+  }
+
+  .pad {
+    grid-template-columns: repeat(3, 72px) !important;
+    gap: 10px !important;
+  }
+
+  .key {
+    width: 72px !important;
+    height: 72px !important;
+    font-size: 26px !important;
+  }
+
+  .key-spacer {
+    width: 72px !important;
+    height: 72px !important;
+  }
+}

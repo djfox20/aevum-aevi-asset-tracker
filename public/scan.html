@@ -1,0 +1,1093 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#e11f23">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <title>Aevum Aevi</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --bg:      #0d0d0f;
+      --surface: #17171b;
+      --surface2: #1e1e26;
+      --border:  #2e2e38;
+      --text:    #f0f0f5;
+      --muted:   #78788c;
+      --green:   #34d399;
+      --orange:  #fb923c;
+      --red:     #f87171;
+      --blue:    #60a5fa;
+      --primary: #e11f23;
+      --radius:  14px;
+    }
+
+    html, body {
+      min-height: 100%;
+      background: var(--bg);
+      color: var(--text);
+      font-family: 'Outfit', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* ── Brand bar ─────────────────────────────────────── */
+    .brand-bar { height: 4px; background: var(--primary); }
+
+    /* ── Page layout ───────────────────────────────────── */
+    .page {
+      max-width: 560px;
+      margin: 0 auto;
+      padding: 0 16px;
+    }
+
+    /* ── Tiny brand stamp (replaces full header) ───────── */
+    .scan-brand {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      padding: 18px 0 20px;
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.07em;
+      color: var(--muted);
+      text-decoration: none;
+    }
+    .scan-brand-mark {
+      width: 20px; height: 20px;
+      background: var(--primary);
+      border-radius: 5px;
+      display: flex; align-items: center; justify-content: center;
+      flex-shrink: 0;
+    }
+
+    /* ── Scan main ─────────────────────────────────────── */
+    .scan-main {
+      /* Extra bottom padding so sticky action bar never overlaps content */
+      padding-bottom: 120px;
+    }
+
+    /* ── Card ──────────────────────────────────────────── */
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow: hidden;
+      margin-bottom: 16px;
+    }
+
+    .card-inner { padding: 20px; }
+
+    .card-label {
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 8px;
+    }
+
+    .asset-name {
+      font-size: 26px;
+      font-weight: 700;
+      line-height: 1.15;
+      margin-bottom: 6px;
+    }
+
+    .asset-meta { font-size: 13px; color: var(--muted); }
+
+    .asset-meta-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 16px;
+    }
+
+    .asset-tag-id {
+      font-family: 'SF Mono', 'Fira Code', ui-monospace, monospace;
+      font-size: 11px;
+      color: var(--muted);
+      background: var(--surface2);
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      padding: 2px 7px;
+      letter-spacing: 0.04em;
+    }
+
+    /* ── Asset photo ───────────────────────────────────── */
+    .asset-photo {
+      width: 100%;
+      max-height: 240px;
+      object-fit: cover;
+      display: block;
+    }
+
+    /* ── Status row ────────────────────────────────────── */
+    .status-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .status-dot {
+      width: 8px; height: 8px;
+      border-radius: 50%;
+      flex-shrink: 0;
+    }
+
+    .status-dot.available   { background: var(--green);  box-shadow: 0 0 7px var(--green); }
+    .status-dot.checked-out { background: var(--orange); box-shadow: 0 0 7px var(--orange); }
+    .status-dot.retired     { background: var(--muted); }
+
+    .status-label { font-size: 14px; font-weight: 600; }
+    .status-label.available   { color: var(--green); }
+    .status-label.checked-out { color: var(--orange); }
+    .status-label.retired     { color: var(--muted); }
+
+    /* ── Retired notice ────────────────────────────────── */
+    .retired-notice {
+      background: rgba(120,120,140,0.07);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px 20px;
+      display: flex;
+      align-items: flex-start;
+      gap: 14px;
+      margin-bottom: 16px;
+    }
+    .retired-notice-icon {
+      width: 38px; height: 38px;
+      background: rgba(120,120,140,0.12);
+      border-radius: 10px;
+      display: flex; align-items: center; justify-content: center;
+      flex-shrink: 0;
+      color: var(--muted);
+    }
+    .retired-notice-title {
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--muted);
+      margin-bottom: 4px;
+    }
+    .retired-notice-reason {
+      font-size: 13px;
+      color: var(--muted);
+      opacity: 0.75;
+    }
+
+    .pill-overdue {
+      display: inline-flex;
+      align-items: center;
+      padding: 2px 8px;
+      border-radius: 100px;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      background: rgba(248,113,113,0.15);
+      color: #f87171;
+    }
+
+    /* ── Checkout detail ───────────────────────────────── */
+    .checkout-detail {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow: hidden;
+      display: none;
+    }
+
+    .checkout-detail.visible { display: block; }
+
+    .checkout-detail-header {
+      padding: 10px 20px;
+      background: var(--surface2);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .checkout-detail-label {
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+
+    .detail-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 12px;
+      padding: 13px 20px;
+      border-bottom: 1px solid var(--border);
+    }
+    .detail-row:last-child { border-bottom: none; }
+
+    .detail-key {
+      font-size: 12px;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      flex-shrink: 0;
+      font-weight: 600;
+    }
+
+    .detail-val { font-size: 14px; font-weight: 500; text-align: right; }
+
+    .detail-val.mono {
+      font-family: 'SF Mono', 'Fira Code', ui-monospace, monospace;
+      font-size: 13px;
+      color: var(--orange);
+    }
+
+    /* ── Sticky action bar ─────────────────────────────── */
+    .actions-bar {
+      position: fixed;
+      bottom: 0; left: 0; right: 0;
+      background: var(--bg);
+      border-top: 1px solid var(--border);
+      padding: 12px 16px calc(12px + env(safe-area-inset-bottom, 0px));
+      z-index: 10;
+    }
+
+    .actions-inner {
+      max-width: 560px;
+      margin: 0 auto;
+    }
+
+    /* ── Buttons ───────────────────────────────────────── */
+    .btn {
+      width: 100%;
+      padding: 18px 24px;
+      border: none;
+      border-radius: var(--radius);
+      font-family: 'Outfit', -apple-system, sans-serif;
+      font-size: 16px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: opacity 0.15s, transform 0.1s;
+      -webkit-tap-highlight-color: transparent;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+    }
+
+    .btn:active   { transform: scale(0.98); opacity: 0.85; }
+    .btn:disabled { opacity: 0.35; cursor: not-allowed; transform: none !important; }
+
+    .btn-take   { background: var(--blue);  color: #0a0a0f; }
+    .btn-return { background: var(--green); color: #0a0a0f; }
+
+    /* ── Loading / skeleton ────────────────────────────── */
+    .skeleton-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow: hidden;
+      margin-bottom: 16px;
+    }
+
+    .skel-photo {
+      height: 200px;
+      background: var(--surface2);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .skel-photo::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(90deg, transparent 0%, rgba(255,255,255,0.05) 50%, transparent 100%);
+      background-size: 300% 100%;
+      animation: shimmer 1.8s ease-in-out infinite;
+    }
+
+    .skel-body { padding: 20px; display: flex; flex-direction: column; gap: 10px; }
+
+    .skeleton-line {
+      display: block;
+      border-radius: 5px;
+      background: linear-gradient(90deg, var(--border) 0%, rgba(255,255,255,0.07) 50%, var(--border) 100%);
+      background-size: 300% 100%;
+      animation: shimmer 1.8s ease-in-out infinite;
+    }
+
+    @keyframes shimmer { 0% { background-position: 100% 0; } 100% { background-position: -100% 0; } }
+
+    /* ── Error state ───────────────────────────────────── */
+    .state-error { padding: 40px 16px; text-align: center; }
+
+    .error-icon {
+      width: 64px;
+      height: 64px;
+      margin: 0 auto 20px;
+      background: var(--primary, #e11f23);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .error-heading {
+      font-size: 22px;
+      font-weight: 700;
+      color: var(--text);
+      margin-bottom: 10px;
+    }
+
+    .error-tag {
+      display: inline-block;
+      font-family: 'SF Mono', 'Fira Code', ui-monospace, monospace;
+      font-size: 14px;
+      background: var(--surface, #f4f4f5);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 8px 16px;
+      margin: 16px 0;
+      color: var(--text);
+      letter-spacing: 0.04em;
+    }
+
+    #error-message {
+      font-size: 16px;
+      color: var(--muted);
+      line-height: 1.5;
+      max-width: 320px;
+      margin: 0 auto;
+    }
+
+    .error-back {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      margin-top: 24px;
+      font-size: 15px;
+      font-weight: 600;
+      color: var(--primary, #e11f23);
+      text-decoration: none;
+    }
+
+    /* ── Toast ─────────────────────────────────────────── */
+    .toast {
+      position: fixed;
+      bottom: calc(90px + env(safe-area-inset-bottom, 0px));
+      left: 50%;
+      transform: translateX(-50%) translateY(20px);
+      background: #1e1e26;
+      border: 1px solid var(--border);
+      color: var(--text);
+      font-size: 14px;
+      font-weight: 500;
+      padding: 12px 20px;
+      border-radius: 100px;
+      white-space: nowrap;
+      opacity: 0;
+      transition: opacity 0.2s, transform 0.2s;
+      pointer-events: none;
+      z-index: 100;
+    }
+
+    .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+    /* ── Modal overlay ─────────────────────────────────── */
+    .modal-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(0,0,0,0.65);
+      backdrop-filter: blur(6px);
+      -webkit-backdrop-filter: blur(6px);
+      display: flex;
+      align-items: flex-end;
+      z-index: 50;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s;
+    }
+
+    .modal-overlay.open { opacity: 1; pointer-events: all; }
+
+    .modal {
+      background: #1c1c22;
+      border: 1px solid var(--border);
+      border-bottom: none;
+      border-radius: var(--radius) var(--radius) 0 0;
+      width: 100%;
+      transform: translateY(100%);
+      transition: transform 0.25s cubic-bezier(0.32, 0.72, 0, 1);
+      display: flex;
+      flex-direction: column;
+      max-height: 90dvh;
+      overflow: hidden;
+    }
+
+    .modal-overlay.open .modal { transform: translateY(0); }
+
+    .modal-handle {
+      width: 36px; height: 4px;
+      border-radius: 2px;
+      background: var(--border);
+      margin: 12px auto 0;
+      flex-shrink: 0;
+    }
+
+    .modal-head { padding: 16px 24px 0; flex-shrink: 0; }
+
+    .modal-title { font-size: 20px; font-weight: 700; margin-bottom: 5px; }
+
+    .modal-sub { font-size: 13px; color: var(--muted); margin-bottom: 20px; }
+
+    .modal-body {
+      padding: 0 24px 4px;
+      overflow-y: auto;
+      flex: 1;
+      -webkit-overflow-scrolling: touch;
+    }
+
+    .modal-field { margin-bottom: 16px; }
+
+    .modal-field label {
+      display: block;
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.10em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 8px;
+    }
+
+    .last-name-hint {
+      font-size: 13px;
+      color: var(--blue);
+      margin-top: 6px;
+      padding: 8px 12px;
+      background: rgba(96,165,250,0.08);
+      border-radius: 8px;
+      cursor: pointer;
+      transition: background 0.15s;
+    }
+    .last-name-hint:hover { background: rgba(96,165,250,0.16); }
+
+    .modal-field label span {
+      font-weight: 400;
+      text-transform: none;
+      letter-spacing: 0;
+      opacity: 0.7;
+    }
+
+    .modal input {
+      width: 100%;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      color: var(--text);
+      font-family: 'Outfit', -apple-system, sans-serif;
+      font-size: 16px;
+      padding: 14px 16px;
+      outline: none;
+      transition: border-color 0.15s, box-shadow 0.15s;
+      -webkit-appearance: none;
+    }
+
+    .modal input::placeholder { color: var(--muted); }
+
+    .modal input:focus {
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(225,31,35,0.15);
+    }
+
+    .checkout-fields { display: none; }
+
+    .modal-footer {
+      padding: 14px 24px calc(14px + env(safe-area-inset-bottom, 0px));
+      display: flex;
+      gap: 10px;
+      border-top: 1px solid var(--border);
+      flex-shrink: 0;
+    }
+
+    .btn-cancel {
+      flex: 0 0 auto;
+      width: auto;
+      padding: 16px 20px;
+      background: transparent;
+      border: 1px solid var(--border);
+      color: var(--muted);
+    }
+
+    .btn-confirm { flex: 1; padding: 16px; }
+    .btn-confirm-take   { background: var(--blue);  color: #0a0a0f; }
+    .btn-confirm-return { background: var(--green); color: #0a0a0f; }
+
+    /* ── Reveal ────────────────────────────────────────── */
+    @keyframes fade-up {
+      from { opacity: 0; transform: translateY(8px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+  </style>
+  <link rel="stylesheet" href="/site-theme.css">
+</head>
+<body>
+
+  <div class="brand-bar"></div>
+
+  <div class="page">
+
+    <!-- Minimal brand stamp -->
+    <a href="/dashboard" class="scan-brand">
+      <div class="scan-brand-mark">
+        <svg width="11" height="13" viewBox="0 0 13 15" fill="none" stroke="white" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="1.5" y="6" width="10" height="9" rx="1.5"/>
+          <path d="M4 6V4a2.5 2.5 0 0 1 5 0v2"/>
+        </svg>
+      </div>
+      Aevum Aevi
+    </a>
+
+    <!-- ── Loading ─────────────────────────────────────── -->
+    <div id="app-loading" class="scan-main">
+      <div class="skeleton-card">
+        <div class="skel-photo"></div>
+        <div class="skel-body">
+          <div class="skeleton-line" style="height:12px;width:52px"></div>
+          <div class="skeleton-line" style="height:28px;width:68%"></div>
+          <div class="skeleton-line" style="height:13px;width:44%"></div>
+          <div class="skeleton-line" style="height:16px;width:90px;border-radius:100px;margin-top:4px"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ── Error ───────────────────────────────────────── -->
+    <div id="app-error" class="state-error scan-main" style="display:none">
+      <div class="error-icon">
+        <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="12" cy="12" r="10"/>
+          <line x1="15" y1="9" x2="9" y2="15"/>
+          <line x1="9" y1="9" x2="15" y2="15"/>
+        </svg>
+      </div>
+      <div class="error-heading" id="error-heading">Asset not found</div>
+      <div class="error-tag" id="error-tag" style="display:none"></div>
+      <div id="error-message">This tag isn't linked to any asset yet.</div>
+      <div id="error-manager-hint" style="display:none; margin-top:12px; font-size:13px; color:var(--muted);">Show this tag ID to your manager to get it registered.</div>
+      <a id="error-register-link" href="/manager/add-asset" style="display:none; margin-top:16px; padding:14px 24px; background:var(--primary); color:#fff; border-radius:var(--radius); font-size:15px; font-weight:700; text-decoration:none; align-items:center; gap:8px; min-height:44px;">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+        Register this tag now
+      </a>
+      <a href="/dashboard" class="error-back">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <line x1="19" y1="12" x2="5" y2="12"/>
+          <polyline points="12 19 5 12 12 5"/>
+        </svg>
+        Back to Dashboard
+      </a>
+    </div>
+
+    <!-- ── Main ────────────────────────────────────────── -->
+    <div id="app-main" class="scan-main" style="display:none">
+
+      <!-- Asset card -->
+      <div class="card" style="animation: fade-up 0.35s ease both;">
+        <img id="asset-photo" class="asset-photo" style="display:none" alt="">
+        <div class="card-inner">
+          <div class="card-label">Asset</div>
+          <div class="asset-name" id="asset-name">—</div>
+          <div class="asset-meta-row">
+            <span class="asset-meta" id="asset-meta"></span>
+            <span class="asset-tag-id" id="asset-tag-id"></span>
+          </div>
+          <div class="status-row">
+            <div class="status-dot" id="status-dot"></div>
+            <span class="status-label" id="status-label">—</span>
+            <span class="pill-overdue" id="overdue-pill" style="display:none">OVERDUE</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Retired notice (shown when asset is retired) -->
+      <div id="retired-notice" class="retired-notice" style="display:none; animation: fade-up 0.35s 0.07s ease both;">
+        <div class="retired-notice-icon">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="3 6 5 6 21 6"/>
+            <path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/>
+            <path d="M10 11v6"/><path d="M14 11v6"/>
+            <path d="M9 6V4a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2"/>
+          </svg>
+        </div>
+        <div>
+          <div class="retired-notice-title">This asset has been retired</div>
+          <div class="retired-notice-reason" id="retired-reason"></div>
+        </div>
+      </div>
+
+      <!-- Checkout detail -->
+      <div class="checkout-detail" id="checkout-detail" style="animation: fade-up 0.35s 0.07s ease both;">
+        <div class="checkout-detail-header">
+          <span class="checkout-detail-label">Checkout info</span>
+        </div>
+        <div class="detail-row">
+          <span class="detail-key">Taken by</span>
+          <span class="detail-val" id="detail-by">—</span>
+        </div>
+        <div class="detail-row" id="detail-job-row" style="display:none">
+          <span class="detail-key">Job</span>
+          <span class="detail-val mono" id="detail-job">—</span>
+        </div>
+        <div class="detail-row" id="detail-loc-row" style="display:none">
+          <span class="detail-key">Location</span>
+          <span class="detail-val" id="detail-loc">—</span>
+        </div>
+        <div class="detail-row" id="detail-return-row" style="display:none">
+          <span class="detail-key">Return by</span>
+          <span class="detail-val" id="detail-return">—</span>
+        </div>
+        <div class="detail-row">
+          <span class="detail-key">Since</span>
+          <span class="detail-val" id="detail-since">—</span>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- ── Sticky action bar ────────────────────────────────── -->
+  <div class="actions-bar" id="actions-bar" style="display:none">
+    <div class="actions-inner">
+      <button class="btn btn-take"   id="btn-take"   style="display:none">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+        Check out
+      </button>
+      <button class="btn btn-return" id="btn-return" style="display:none">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="m9 14-4-4 4-4"/><path d="M5 10h11a4 4 0 0 1 0 8h-1"/></svg>
+        Return
+      </button>
+    </div>
+  </div>
+
+  <!-- ── Modal ───────────────────────────────────────────── -->
+  <div class="modal-overlay" id="modal-overlay">
+    <div class="modal">
+      <div class="modal-handle"></div>
+      <div class="modal-head">
+        <div class="modal-title" id="modal-title">Confirm action</div>
+        <div class="modal-sub"   id="modal-sub">Enter your name to continue.</div>
+      </div>
+      <div class="modal-body">
+        <div class="modal-field">
+          <label for="name-input">Your name</label>
+          <input id="name-input" type="text" placeholder="e.g. Alex" autocomplete="off" autocorrect="off" list="worker-suggestions">
+          <datalist id="worker-suggestions"></datalist>
+          <div id="last-name-hint" class="last-name-hint" style="display:none"></div>
+        </div>
+        <div class="checkout-fields" id="checkout-fields">
+          <div class="modal-field">
+            <label for="job-input">Job number <span>(optional)</span></label>
+            <input id="job-input" type="text" placeholder="e.g. JOB-2024-031" autocomplete="off" autocorrect="off" autocapitalize="characters">
+          </div>
+          <div class="modal-field">
+            <label for="location-input">Where are you taking it? <span>(optional)</span></label>
+            <input id="location-input" type="text" placeholder="e.g. Data Hall 3, Van, Site Office" autocomplete="off" autocorrect="off">
+          </div>
+          <div class="modal-field">
+            <label for="return-input">Expected return <span>(optional)</span></label>
+            <input id="return-input" type="date" autocomplete="off">
+          </div>
+          <div class="modal-field">
+            <label for="notes-input">Notes <span>(optional)</span></label>
+            <input id="notes-input" type="text" placeholder="e.g. slight damage on rung 3" autocomplete="off" autocorrect="off">
+          </div>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button class="btn btn-cancel" id="btn-cancel">Cancel</button>
+        <button class="btn btn-confirm" id="btn-confirm">Confirm</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+  <script src="/js/utils.js"></script>
+  <script>
+    const tagId = window.location.pathname.split('/').pop();
+    let currentAsset = null;
+    let pendingAction = null;
+
+    // ── Fetch ─────────────────────────────────────────────────────────────────
+
+    async function loadAsset() {
+      if (!navigator.onLine) {
+        showError('No internet connection. Please check your signal and refresh.');
+        return;
+      }
+      try {
+        const res = await fetch(`/api/assets/tag/${encodeURIComponent(tagId)}`);
+        if (res.status === 404) {
+          showError('This tag isn\'t linked to any asset yet.', true);
+          return;
+        }
+        if (!res.ok) throw new Error('Server error.');
+        currentAsset = await res.json();
+        render(currentAsset);
+      } catch (err) {
+        showError(err.message);
+      }
+    }
+
+    // ── Render ────────────────────────────────────────────────────────────────
+
+    function render(asset) {
+      document.getElementById('app-loading').style.display = 'none';
+      document.getElementById('app-error').style.display   = 'none';
+      document.getElementById('app-main').style.display    = 'block';
+
+      document.title = asset.name + ' · Aevum Aevi';
+
+      const isRetired = asset.status === 'retired';
+      const isOut     = asset.status === 'checked-out';
+      const isOverdue = isOut && asset.expected_return
+        && isDatePast(asset.expected_return);
+
+      // Hide action bar for retired assets
+      document.getElementById('actions-bar').style.display = isRetired ? 'none' : '';
+
+      // Photo
+      const photoEl = document.getElementById('asset-photo');
+      if (asset.photo_url) {
+        photoEl.src = asset.photo_url;
+        photoEl.alt = asset.name;
+        photoEl.style.display = '';
+      } else {
+        photoEl.style.display = 'none';
+      }
+
+      // Tag ID badge
+      const tagEl = document.getElementById('asset-tag-id');
+      if (tagEl) tagEl.textContent = asset.tag_id || tagId;
+
+      // Name + meta
+      document.getElementById('asset-name').textContent = asset.name;
+      const typePart = [asset.type_name, asset.type_size].filter(Boolean).join(' · ');
+      document.getElementById('asset-meta').textContent =
+        [typePart || asset.category, isOut ? asset.location : null].filter(Boolean).join(' · ');
+
+      // Status
+      const dot   = document.getElementById('status-dot');
+      const label = document.getElementById('status-label');
+      if (isRetired) {
+        dot.className     = 'status-dot retired';
+        label.className   = 'status-label retired';
+        label.textContent = 'Retired';
+      } else {
+        dot.className     = `status-dot ${isOut ? 'checked-out' : 'available'}`;
+        label.className   = `status-label ${isOut ? 'checked-out' : 'available'}`;
+        label.textContent = isOut ? 'Checked out' : 'Available';
+      }
+      document.getElementById('overdue-pill').style.display = isOverdue ? '' : 'none';
+
+      // Retired notice
+      const retiredNotice = document.getElementById('retired-notice');
+      if (isRetired) {
+        const reasonEl = document.getElementById('retired-reason');
+        reasonEl.textContent = asset.retired_reason || '';
+        retiredNotice.style.display = '';
+        document.getElementById('checkout-detail').classList.remove('visible');
+        document.getElementById('btn-take').style.display   = 'none';
+        document.getElementById('btn-return').style.display = 'none';
+        return;
+      }
+      retiredNotice.style.display = 'none';
+
+      // Checkout detail
+      const detail = document.getElementById('checkout-detail');
+      if (isOut && asset.checked_out_by) {
+        document.getElementById('detail-by').textContent    = asset.checked_out_by;
+        document.getElementById('detail-since').textContent = fmtDate(asset.checked_out_at);
+
+        const jobRow = document.getElementById('detail-job-row');
+        const locRow = document.getElementById('detail-loc-row');
+        const retRow = document.getElementById('detail-return-row');
+
+        if (asset.job_number) {
+          document.getElementById('detail-job').textContent = asset.job_number;
+          jobRow.style.display = '';
+        } else { jobRow.style.display = 'none'; }
+
+        if (asset.location) {
+          document.getElementById('detail-loc').textContent = asset.location;
+          locRow.style.display = '';
+        } else { locRow.style.display = 'none'; }
+
+        if (asset.expected_return) {
+          const retEl = document.getElementById('detail-return');
+          retEl.innerHTML = fmtDateOnly(asset.expected_return) +
+            (isOverdue ? ' <span class="pill-overdue">OVERDUE</span>' : '');
+          retRow.style.display = '';
+        } else { retRow.style.display = 'none'; }
+
+        detail.classList.add('visible');
+      } else {
+        detail.classList.remove('visible');
+      }
+
+      // Show only the relevant action button
+      document.getElementById('btn-take').style.display   = isOut ? 'none' : '';
+      document.getElementById('btn-return').style.display = isOut ? '' : 'none';
+    }
+
+    function showError(msg, isUnregistered) {
+      document.getElementById('app-loading').style.display = 'none';
+      document.getElementById('app-main').style.display    = 'none';
+      document.getElementById('app-error').style.display   = 'block';
+      document.getElementById('error-message').textContent = msg || 'This tag isn\'t linked to any asset yet.';
+
+      // Show the scanned tag ID so the user knows what was scanned
+      const scannedTag = window.location.pathname.split('/scan/')[1];
+      if (scannedTag) {
+        const tagEl = document.getElementById('error-tag');
+        tagEl.textContent = decodeURIComponent(scannedTag);
+        tagEl.style.display = '';
+      }
+
+      // For unregistered tags: show worker hint, check if manager is unlocked
+      const hintEl     = document.getElementById('error-manager-hint');
+      const registerEl = document.getElementById('error-register-link');
+      hintEl.style.display     = 'none';
+      registerEl.style.display = 'none';
+
+      if (isUnregistered) {
+        hintEl.style.display = 'block';
+        fetch('/api/session')
+          .then(r => r.json())
+          .then(data => {
+            if (data && data.managerUnlocked) {
+              registerEl.style.display = 'inline-flex';
+            }
+          })
+          .catch(() => {});
+      }
+    }
+
+    // ── Modal ─────────────────────────────────────────────────────────────────
+
+    function openModal(action) {
+      pendingAction = action;
+      const isOut = action === 'check-out';
+      document.getElementById('modal-title').textContent =
+        isOut ? 'Check out' : 'Return';
+      document.getElementById('modal-sub').textContent =
+        isOut
+          ? `You're checking out ${currentAsset.name}.`
+          : `You're returning ${currentAsset.name}.`;
+
+      const confirm = document.getElementById('btn-confirm');
+      confirm.textContent = isOut ? 'Check out' : 'Return';
+      confirm.className   = `btn btn-confirm ${isOut ? 'btn-confirm-take' : 'btn-confirm-return'}`;
+      confirm.disabled    = true;
+
+      // Show last-used name as a tap-to-use hint (field starts empty)
+      const savedName = localStorage.getItem('aevum_last_name') || '';
+      document.getElementById('name-input').value = '';
+      const hint = document.getElementById('last-name-hint');
+      if (savedName) {
+        hint.textContent = `Last: ${savedName} — tap to use`;
+        hint.style.display = 'block';
+        hint.onclick = () => {
+          document.getElementById('name-input').value = savedName;
+          hint.style.display = 'none';
+          document.getElementById('btn-confirm').disabled = false;
+        };
+      } else {
+        hint.style.display = 'none';
+      }
+      document.getElementById('job-input').value      = '';
+      document.getElementById('location-input').value = '';
+      document.getElementById('return-input').value   = '';
+      document.getElementById('notes-input').value    = '';
+      document.getElementById('return-input').min     = new Date().toISOString().slice(0, 10);
+      document.getElementById('checkout-fields').style.display = isOut ? 'block' : 'none';
+
+      // Re-check validity in case name was pre-filled
+      checkModalValid();
+
+      document.getElementById('modal-overlay').classList.add('open');
+      // Focus name if empty, otherwise focus next required field
+      setTimeout(() => {
+        const nameEl = document.getElementById('name-input');
+        if (!nameEl.value.trim()) {
+          nameEl.focus();
+        } else if (isOut) {
+          document.getElementById('job-input').focus();
+        }
+      }, 300);
+    }
+
+    function checkModalValid() {
+      const name  = document.getElementById('name-input').value.trim();
+      document.getElementById('btn-confirm').disabled = !name;
+    }
+
+    function closeModal() {
+      document.getElementById('modal-overlay').classList.remove('open');
+      pendingAction = null;
+    }
+
+    // ── Submit ────────────────────────────────────────────────────────────────
+
+    async function submitAction() {
+      const name           = document.getElementById('name-input').value.trim();
+      const jobNumber      = document.getElementById('job-input').value.trim();
+      const location       = document.getElementById('location-input').value.trim();
+      const expectedReturn = document.getElementById('return-input').value;
+      const notes          = document.getElementById('notes-input').value.trim();
+
+      if (!name) { document.getElementById('name-input').focus(); return; }
+
+      const confirm = document.getElementById('btn-confirm');
+      confirm.textContent = 'Saving…';
+      confirm.disabled    = true;
+
+      const body = { action: pendingAction, scanned_by: name };
+      if (pendingAction === 'check-out') {
+        body.job_number = jobNumber;
+        body.location   = location;
+        if (expectedReturn) body.expected_return = expectedReturn;
+        if (notes)          body.notes           = notes;
+      }
+
+      // Capture action before closeModal nulls pendingAction
+      const completedAction = pendingAction;
+
+      // Offline check
+      if (!navigator.onLine) {
+        showToast('No internet connection. Please try again when online.');
+        confirm.textContent = completedAction === 'check-out' ? 'Check out' : 'Return';
+        confirm.disabled = false;
+        return;
+      }
+
+      try {
+        const res = await fetch(`/scan/${encodeURIComponent(tagId)}/action`, {
+          method:  'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body:    JSON.stringify(body),
+        });
+
+        if (res.status === 409) {
+          const data = await res.json();
+          showToast(data.error || 'Already checked out by someone else.');
+          closeModal();
+          loadAsset(); // Refresh to show current state
+          return;
+        }
+
+        if (!res.ok) throw new Error('Failed to log action.');
+
+        const { asset } = await res.json();
+        currentAsset = asset;
+
+        // Save name for next time (local + server)
+        localStorage.setItem('aevum_last_name', name);
+        fetch('/api/workers', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ name }),
+        }).catch(() => {});
+
+        closeModal();
+        render(asset);
+        showToast(completedAction === 'check-out' ? 'Checked out \u2713' : 'Returned \u2713');
+      } catch {
+        showToast('Something went wrong. Try again.');
+        confirm.disabled = false;
+      }
+    }
+
+    // ── Toast ─────────────────────────────────────────────────────────────────
+
+    function showToast(msg) {
+      const t = document.getElementById('toast');
+      t.textContent = msg;
+      t.classList.add('show');
+      setTimeout(() => t.classList.remove('show'), 2800);
+    }
+
+    // ── Helpers ───────────────────────────────────────────────────────────────
+
+    function fmtDate(iso) {
+      if (!iso) return '—';
+      const d = new Date(iso + (iso.endsWith('Z') ? '' : 'Z'));
+      return d.toLocaleString(undefined, {
+        day: 'numeric', month: 'short',
+        hour: '2-digit', minute: '2-digit',
+      });
+    }
+
+    function fmtDateOnly(iso) {
+      if (!iso) return '—';
+      const [y, m, d] = iso.slice(0, 10).split('-').map(Number);
+      return new Date(y, m - 1, d).toLocaleDateString(undefined, {
+        day: 'numeric', month: 'short', year: 'numeric',
+      });
+    }
+
+    // ── Events ────────────────────────────────────────────────────────────────
+
+    document.getElementById('btn-take').addEventListener('click',   () => openModal('check-out'));
+    document.getElementById('btn-return').addEventListener('click', () => openModal('check-in'));
+    document.getElementById('btn-cancel').addEventListener('click', closeModal);
+    document.getElementById('btn-confirm').addEventListener('click', submitAction);
+
+    document.getElementById('modal-overlay').addEventListener('click', e => {
+      if (e.target === e.currentTarget) closeModal();
+    });
+
+    ['name-input', 'job-input', 'location-input', 'return-input', 'notes-input'].forEach(id => {
+      const el = document.getElementById(id);
+      el.addEventListener('input',   checkModalValid);
+      el.addEventListener('keydown', e => { if (e.key === 'Enter') submitAction(); });
+    });
+
+    // ── Worker name autocomplete ───────────────────────────────────────────────
+    {
+      const nameEl   = document.getElementById('name-input');
+      const dataList = document.getElementById('worker-suggestions');
+      let debounce   = null;
+
+      nameEl.addEventListener('input', () => {
+        clearTimeout(debounce);
+        debounce = setTimeout(async () => {
+          const q = nameEl.value.trim();
+          try {
+            const res  = await fetch('/api/workers?q=' + encodeURIComponent(q));
+            const names = await res.json();
+            dataList.innerHTML = names.map(n => `<option value="${n.replace(/"/g, '&quot;')}">`).join('');
+          } catch {}
+        }, 200);
+      });
+
+      // Pre-load recent workers on first focus
+      let loaded = false;
+      nameEl.addEventListener('focus', async () => {
+        if (loaded) return;
+        loaded = true;
+        try {
+          const res   = await fetch('/api/workers');
+          const names = await res.json();
+          dataList.innerHTML = names.map(n => `<option value="${n.replace(/"/g, '&quot;')}">`).join('');
+        } catch {}
+      });
+    }
+
+    // ── Init ──────────────────────────────────────────────────────────────────
+    loadAsset();
+  </script>
+</body>
+</html>

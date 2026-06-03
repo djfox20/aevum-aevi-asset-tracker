@@ -1,0 +1,372 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#e11f23">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <title>Manager Access · Aevum Aevi</title>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --bg:      #0d0d0f;
+      --surface: #1c1c22;
+      --surface2: #26262e;
+      --border:  #2e2e38;
+      --text:    #f0f0f5;
+      --muted:   #78788c;
+      --red:     #f87171;
+      --blue:    #60a5fa;
+      --primary: #e11f23;
+      --green:   #34d399;
+    }
+
+    html, body {
+      height: 100%;
+      background: var(--bg);
+      color: var(--text);
+      font-family: 'Outfit', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    body {
+      min-height: 100dvh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* ── Header ──────────────────────────────────────── */
+    .header {
+      text-align: center;
+      margin-bottom: 40px;
+    }
+
+    .wordmark {
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 12px;
+    }
+
+    .title {
+      font-size: 22px;
+      font-weight: 700;
+      color: var(--text);
+      margin-bottom: 4px;
+    }
+
+    .subtitle {
+      font-size: 14px;
+      color: var(--muted);
+      min-height: 20px;
+      transition: color 0.2s;
+    }
+
+    .subtitle.error { color: var(--red); }
+
+    /* ── Dots ────────────────────────────────────────── */
+    .dots {
+      display: flex;
+      gap: 14px;
+      margin-bottom: 44px;
+      justify-content: center;
+    }
+
+    .dot {
+      width: 14px;
+      height: 14px;
+      border-radius: 50%;
+      border: 2px solid var(--border);
+      background: transparent;
+      transition: background 0.15s, border-color 0.15s;
+    }
+
+    .dot.filled {
+      background: var(--text);
+      border-color: var(--text);
+    }
+
+    .dot.error {
+      background: var(--red);
+      border-color: var(--red);
+    }
+
+    .dots.shake {
+      animation: shake 0.45s ease;
+    }
+
+    @keyframes shake {
+      0%,100% { transform: translateX(0); }
+      15%     { transform: translateX(-10px); }
+      30%     { transform: translateX(10px); }
+      45%     { transform: translateX(-8px); }
+      60%     { transform: translateX(8px); }
+      75%     { transform: translateX(-4px); }
+      90%     { transform: translateX(4px); }
+    }
+
+    /* ── Keypad ──────────────────────────────────────── */
+    .pad {
+      display: grid;
+      grid-template-columns: repeat(3, 76px);
+      gap: 14px;
+    }
+
+    .key {
+      width: 76px;
+      height: 76px;
+      border-radius: 50%;
+      border: none;
+      background: var(--surface);
+      color: var(--text);
+      font-size: 26px;
+      font-weight: 400;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: background 0.1s, transform 0.08s;
+      -webkit-tap-highlight-color: transparent;
+      user-select: none;
+    }
+
+    .key:active {
+      background: var(--surface2);
+      transform: scale(0.92);
+    }
+
+    .key.key-back {
+      background: transparent;
+      color: var(--muted);
+      font-size: 22px;
+    }
+
+    .key.key-back:active {
+      background: transparent;
+      color: var(--text);
+    }
+
+    .key-spacer {
+      width: 76px;
+      height: 76px;
+    }
+
+    /* ── Brand bar ──────────────────────────────────── */
+    .brand-bar {
+      height: 4px;
+      background: var(--primary);
+    }
+
+    /* ── Site header ────────────────────────────────── */
+    .site-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      padding: 20px 24px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .site-header-left { display: flex; align-items: center; gap: 22px; min-width: 0; }
+
+    .site-wordmark {
+      font-size: 15px;
+      font-weight: 700;
+      letter-spacing: 0.02em;
+      color: var(--text);
+      white-space: nowrap;
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      text-decoration: none;
+    }
+
+    .wordmark-mark {
+      width: 26px;
+      height: 26px;
+      background: var(--primary);
+      border-radius: 7px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .site-nav { display: flex; gap: 2px; }
+
+    .site-nav-link {
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--muted);
+      text-decoration: none;
+      padding: 6px 11px;
+      border-radius: 8px;
+      transition: color 0.15s, background 0.15s;
+    }
+
+    .site-nav-link:hover { color: var(--text); background: rgba(255,255,255,0.06); }
+
+    .site-header-right { display: flex; align-items: center; gap: 12px; flex-shrink: 0; }
+
+    /* ── Centered keypad area ───────────────────────── */
+    .pin-area {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+    }
+  </style>
+  <link rel="stylesheet" href="/manager/manager-theme.css">
+</head>
+<body>
+  <div class="brand-bar"></div>
+  <div class="site-header">
+    <div class="site-header-left">
+      <a href="/dashboard" class="site-wordmark">
+        <div class="wordmark-mark">
+          <svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="white" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="1.5" y="5" width="11" height="7.5" rx="1.5"/>
+            <path d="M4.5 5V3.5a2.5 2.5 0 0 1 5 0V5"/>
+          </svg>
+        </div>
+        <span>Aevum Aevi</span>
+      </a>
+      <nav class="site-nav">
+        <a href="/dashboard" class="site-nav-link">Dashboard</a>
+        <a href="/activity"  class="site-nav-link">Activity</a>
+        <a href="/report"    class="site-nav-link">Report</a>
+      </nav>
+    </div>
+    <div class="site-header-right">
+      <a href="/dashboard" class="site-nav-link">← Back</a>
+    </div>
+  </div>
+
+  <div class="pin-area">
+    <div class="header">
+      <div class="wordmark">Aevum Aevi</div>
+      <div class="title">Manager Access</div>
+      <div class="subtitle" id="subtitle">Enter your PIN</div>
+    </div>
+
+    <div class="dots" id="dots">
+    <span class="dot" id="d0"></span>
+    <span class="dot" id="d1"></span>
+    <span class="dot" id="d2"></span>
+    <span class="dot" id="d3"></span>
+  </div>
+
+  <div class="pad">
+    <button class="key" data-k="1">1</button>
+    <button class="key" data-k="2">2</button>
+    <button class="key" data-k="3">3</button>
+    <button class="key" data-k="4">4</button>
+    <button class="key" data-k="5">5</button>
+    <button class="key" data-k="6">6</button>
+    <button class="key" data-k="7">7</button>
+    <button class="key" data-k="8">8</button>
+    <button class="key" data-k="9">9</button>
+    <span class="key-spacer"></span>
+    <button class="key" data-k="0">0</button>
+    <button class="key key-back" data-k="back" aria-label="Backspace">⌫</button>
+  </div>  <!-- .pad -->
+  </div>  <!-- .pin-area -->
+
+  <script>
+    let pin = '';
+    let busy = false;
+
+    const dotsEl    = document.getElementById('dots');
+    const subtitleEl = document.getElementById('subtitle');
+    const dotEls    = [0,1,2,3].map(i => document.getElementById(`d${i}`));
+
+    // Where to go after unlock — validate to prevent open redirect
+    function isSafeRedirect(url) {
+      return url.startsWith('/') && !url.startsWith('//');
+    }
+
+    const params  = new URLSearchParams(window.location.search);
+    const rawNext = params.get('next') || '/manager';
+    const nextUrl = isSafeRedirect(rawNext) ? rawNext : '/manager';
+
+    function updateDots() {
+      dotEls.forEach((d, i) => {
+        d.classList.toggle('filled', i < pin.length);
+        d.classList.remove('error');
+      });
+    }
+
+    function setError(msg) {
+      dotEls.forEach(d => { d.classList.remove('filled'); d.classList.add('error'); });
+      subtitleEl.textContent = msg;
+      subtitleEl.classList.add('error');
+      dotsEl.classList.add('shake');
+      dotsEl.addEventListener('animationend', () => {
+        dotsEl.classList.remove('shake');
+        dotEls.forEach(d => d.classList.remove('error'));
+        subtitleEl.textContent = 'Enter your PIN';
+        subtitleEl.classList.remove('error');
+        pin = '';
+        updateDots();
+        busy = false;
+      }, { once: true });
+    }
+
+    async function submit() {
+      busy = true;
+      try {
+        const res = await fetch('/manager/unlock', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ pin }),
+        });
+        if (res.ok) {
+          const data = await res.json();
+          if (data.defaultPin) {
+            const fwd = nextUrl !== '/manager' ? `&next=${encodeURIComponent(nextUrl)}` : '';
+            window.location.href = `/manager/change-pin?default=1${fwd}`;
+          } else {
+            window.location.href = nextUrl;
+          }
+          return;
+        } else {
+          setError('Incorrect PIN');
+        }
+      } catch {
+        setError('Connection error');
+      }
+    }
+
+    function pressKey(k) {
+      if (busy) return;
+      if (k === 'back') {
+        pin = pin.slice(0, -1);
+        updateDots();
+        return;
+      }
+      if (pin.length >= 4) return;
+      pin += k;
+      updateDots();
+      if (pin.length === 4) submit();
+    }
+
+    document.querySelector('.pad').addEventListener('click', e => {
+      const key = e.target.closest('[data-k]');
+      if (key) pressKey(key.dataset.k);
+    });
+
+    // Physical keyboard support
+    document.addEventListener('keydown', e => {
+      if (e.key >= '0' && e.key <= '9') pressKey(e.key);
+      if (e.key === 'Backspace') pressKey('back');
+    });
+  </script>
+</body>
+</html>

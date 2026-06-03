@@ -1,0 +1,565 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#e11f23">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <title>Reset Data · Aevum Aevi</title>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --bg:       #0d0d0f;
+      --surface:  #1c1c22;
+      --surface2: #26262e;
+      --border:   #2e2e38;
+      --text:     #f0f0f5;
+      --muted:    #78788c;
+      --green:    #34d399;
+      --orange:   #fb923c;
+      --red:      #f87171;
+      --blue:     #60a5fa;
+      --primary:  #e11f23;
+    }
+
+    html, body {
+      min-height: 100%;
+      background: var(--bg);
+      color: var(--text);
+      font-family: 'Outfit', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* ── Brand bar ─────────────────────────────────────── */
+    .brand-bar { height: 4px; background: var(--primary); }
+
+    /* ── Layout ────────────────────────────────────────── */
+    .page {
+      max-width: 600px;
+      margin: 0 auto;
+      padding: 32px 24px 64px;
+    }
+
+    /* ── Header ────────────────────────────────────────── */
+    header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      padding: 20px 24px;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 0;
+    }
+
+    .header-left { display: flex; align-items: center; gap: 20px; min-width: 0; }
+    .header-right { display: flex; align-items: center; gap: 12px; flex-shrink: 0; }
+
+    .wordmark {
+      font-size: 15px;
+      font-weight: 700;
+      letter-spacing: 0.02em;
+      color: var(--text);
+      white-space: nowrap;
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      text-decoration: none;
+    }
+
+    .wordmark-mark {
+      width: 26px; height: 26px;
+      background: var(--primary);
+      border-radius: 7px;
+      display: flex; align-items: center; justify-content: center;
+      flex-shrink: 0;
+    }
+
+    nav { display: flex; gap: 2px; }
+
+    .nav-link {
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--muted);
+      text-decoration: none;
+      padding: 6px 11px;
+      border-radius: 8px;
+      transition: color 0.15s, background 0.15s;
+    }
+    .nav-link:hover { color: var(--text); background: rgba(255,255,255,0.06); }
+    .nav-link.active { color: var(--text); background: rgba(255,255,255,0.08); font-weight: 600; box-shadow: inset 0 -2px 0 var(--primary); }
+
+    /* ── Manager nav pill + dropdown ──────────────────── */
+    #manager-nav { position: relative; flex-shrink: 0; }
+    .mgr-pill {
+      display: inline-flex; align-items: center; gap: 7px;
+      font-size: 13px; font-weight: 600;
+      color: var(--muted);
+      background: none; border: 1px solid var(--border);
+      border-radius: 9px; padding: 6px 11px;
+      cursor: pointer; white-space: nowrap;
+      text-decoration: none;
+      transition: color 0.15s, border-color 0.15s, background 0.15s;
+    }
+    .mgr-pill:hover,
+    .mgr-pill-active { color: var(--text); border-color: #3e3e50; }
+
+    .mgr-menu {
+      position: absolute; top: calc(100% + 10px); right: 0;
+      min-width: 242px;
+      background: #1c1c22; border: 1px solid rgba(255,255,255,0.07);
+      border-radius: 14px; padding: 6px;
+      box-shadow: 0 16px 48px rgba(0,0,0,0.55), 0 0 0 1px rgba(255,255,255,0.03);
+      z-index: 50;
+      opacity: 0; pointer-events: none; transform: translateY(-6px) scale(0.97); transform-origin: top right; transition: opacity 0.15s ease, transform 0.15s ease;
+    }
+    .mgr-menu.mgr-open { opacity: 1; pointer-events: auto; transform: translateY(0) scale(1); }
+
+    .mgr-header {
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 8px 10px 9px; margin-bottom: 4px;
+      border-bottom: 1px solid rgba(255,255,255,0.06);
+    }
+    .mgr-header-label  { font-size: 10px; font-weight: 700; letter-spacing: 0.11em; text-transform: uppercase; color: var(--muted); }
+    .mgr-header-status { display: flex; align-items: center; gap: 5px; font-size: 10px; font-weight: 600; color: var(--green); }
+    .mgr-status-dot    { width: 5px; height: 5px; border-radius: 50%; background: var(--green); box-shadow: 0 0 6px var(--green); }
+
+    .mgr-item {
+      display: flex; align-items: center; gap: 10px;
+      width: 100%; padding: 7px 8px;
+      color: var(--text); text-decoration: none; border: none;
+      background: none; border-radius: 9px; cursor: pointer;
+      text-align: left; font-family: inherit; transition: background 0.1s;
+    }
+    .mgr-item:hover { background: rgba(255,255,255,0.06); }
+    .mgr-item-active {
+      background: rgba(225,31,35,0.07);
+      box-shadow: inset 3px 0 0 var(--primary);
+    }
+    .mgr-item-active:hover { background: rgba(225,31,35,0.10); }
+
+    .mgr-item-icon {
+      display: flex; align-items: center; justify-content: center;
+      width: 30px; height: 30px; border-radius: 7px;
+      background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.08);
+      flex-shrink: 0; color: var(--muted);
+      transition: background 0.1s, border-color 0.1s, color 0.1s;
+    }
+    .mgr-item:hover .mgr-item-icon { background: rgba(255,255,255,0.09); border-color: rgba(255,255,255,0.14); color: var(--text); }
+    .mgr-item-active .mgr-item-icon { background: rgba(225,31,35,0.14); border-color: rgba(225,31,35,0.24); color: var(--primary); }
+
+    .mgr-item-body { display: flex; flex-direction: column; gap: 1px; min-width: 0; flex: 1; }
+    .mgr-item-label { font-weight: 600; font-size: 13px; }
+    .mgr-item-desc  { font-size: 11px; color: var(--muted); }
+    .mgr-divider    { height: 1px; background: rgba(255,255,255,0.06); margin: 4px 0; }
+
+    .mgr-lock-btn .mgr-item-icon { background: rgba(248,113,113,0.07); border-color: rgba(248,113,113,0.14); color: var(--red); }
+    .mgr-lock-btn:hover { background: rgba(248,113,113,0.06); }
+    .mgr-lock-btn:hover .mgr-item-icon { background: rgba(248,113,113,0.14); border-color: rgba(248,113,113,0.28); color: var(--red); }
+
+    @keyframes mgr-item-in {
+      from { opacity: 0; transform: translateY(5px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+    .mgr-menu.mgr-open .mgr-item {
+      animation: mgr-item-in 0.22s ease both;
+      animation-delay: var(--mgr-delay, 0s);
+    }
+
+    /* ── Page title ─────────────────────────────────── */
+    .page-title {
+      font-size: 22px;
+      font-weight: 700;
+      margin-bottom: 6px;
+    }
+
+    .page-sub {
+      font-size: 14px;
+      color: var(--muted);
+      margin-bottom: 32px;
+    }
+
+    /* ── Danger zone card ───────────────────────────── */
+    .danger-card {
+      background: rgba(248,113,113,0.04);
+      border: 1px solid rgba(248,113,113,0.20);
+      border-radius: 14px;
+      padding: 28px;
+    }
+
+    .danger-icon {
+      width: 48px; height: 48px;
+      background: rgba(248,113,113,0.10);
+      border: 1px solid rgba(248,113,113,0.20);
+      border-radius: 12px;
+      display: flex; align-items: center; justify-content: center;
+      color: var(--red);
+      margin-bottom: 18px;
+    }
+
+    .danger-title {
+      font-size: 17px;
+      font-weight: 700;
+      color: var(--red);
+      margin-bottom: 8px;
+    }
+
+    .danger-desc {
+      font-size: 14px;
+      color: var(--muted);
+      line-height: 1.6;
+      margin-bottom: 24px;
+    }
+
+    .danger-desc strong {
+      color: var(--text);
+      font-weight: 600;
+    }
+
+    .what-deleted {
+      background: rgba(248,113,113,0.06);
+      border: 1px solid rgba(248,113,113,0.14);
+      border-radius: 10px;
+      padding: 14px 16px;
+      margin-bottom: 24px;
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    .what-deleted ul {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .what-deleted li {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .what-deleted li::before {
+      content: '';
+      width: 5px; height: 5px;
+      border-radius: 50%;
+      background: var(--red);
+      flex-shrink: 0;
+    }
+
+    .what-kept {
+      background: rgba(52,211,153,0.05);
+      border: 1px solid rgba(52,211,153,0.12);
+      border-radius: 10px;
+      padding: 14px 16px;
+      margin-bottom: 28px;
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    .what-kept ul {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .what-kept li {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .what-kept li::before {
+      content: '';
+      width: 5px; height: 5px;
+      border-radius: 50%;
+      background: var(--green);
+      flex-shrink: 0;
+    }
+
+    /* ── Confirm input ──────────────────────────────── */
+    .confirm-label {
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 8px;
+    }
+
+    .confirm-input {
+      width: 100%;
+      background: var(--surface2);
+      border: 1px solid rgba(248,113,113,0.25);
+      border-radius: 10px;
+      color: var(--text);
+      font-family: inherit;
+      font-size: 15px;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      padding: 13px 16px;
+      outline: none;
+      margin-bottom: 16px;
+      transition: border-color 0.15s, box-shadow 0.15s;
+    }
+
+    .confirm-input::placeholder { color: var(--muted); font-weight: 400; letter-spacing: 0; }
+
+    .confirm-input:focus {
+      border-color: var(--red);
+      box-shadow: 0 0 0 3px rgba(248,113,113,0.15);
+    }
+
+    /* ── Buttons ────────────────────────────────────── */
+    .btn-row {
+      display: flex;
+      gap: 10px;
+    }
+
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+      height: 48px; padding: 0 22px;
+      border-radius: 10px; border: none;
+      font-family: inherit; font-size: 14px; font-weight: 600;
+      cursor: pointer;
+      transition: opacity 0.15s, transform 0.1s;
+      text-decoration: none;
+    }
+
+    .btn:active { transform: scale(0.97); }
+
+    .btn-cancel {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--muted);
+    }
+    .btn-cancel:hover { color: var(--text); border-color: #555; }
+
+    .btn-danger {
+      background: var(--red);
+      color: #1a0a0a;
+      flex: 1;
+    }
+    .btn-danger:disabled {
+      opacity: 0.35;
+      cursor: not-allowed;
+    }
+    .btn-danger:not(:disabled):hover { opacity: 0.88; }
+
+    /* ── Success state ──────────────────────────────── */
+    .success-card {
+      display: none;
+      text-align: center;
+      padding: 48px 28px;
+      background: rgba(52,211,153,0.05);
+      border: 1px solid rgba(52,211,153,0.20);
+      border-radius: 14px;
+    }
+
+    .success-icon-wrap {
+      width: 56px; height: 56px;
+      background: rgba(52,211,153,0.12);
+      border-radius: 14px;
+      display: flex; align-items: center; justify-content: center;
+      color: var(--green);
+      margin: 0 auto 18px;
+    }
+
+    .success-title { font-size: 20px; font-weight: 700; margin-bottom: 8px; }
+    .success-sub   { font-size: 14px; color: var(--muted); margin-bottom: 28px; }
+  </style>
+  <link rel="stylesheet" href="/manager/manager-theme.css">
+</head>
+<body>
+  <div class="brand-bar"></div>
+  <header>
+      <div class="header-left">
+        <a href="/dashboard" class="wordmark">
+          <div class="wordmark-mark">
+            <svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="white" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="1.5" y="5" width="11" height="7.5" rx="1.5"/>
+              <path d="M4.5 5V3.5a2.5 2.5 0 0 1 5 0V5"/>
+            </svg>
+          </div>
+          <span class="wordmark-text">Aevum Aevi</span>
+        </a>
+        <nav>
+          <a href="/dashboard" class="nav-link">Dashboard</a>
+          <a href="/activity"  class="nav-link">Activity</a>
+          <a href="/report"    class="nav-link">Report</a>
+        </nav>
+      </div>
+      <div class="header-right">
+        <div id="manager-nav"></div>
+      </div>
+    </header>
+
+  <div class="page">
+    <div class="page-title">Reset Data</div>
+    <div class="page-sub">Permanently wipe all assets and scan history to start fresh.</div>
+
+    <!-- Danger card -->
+    <div class="danger-card" id="danger-card">
+
+      <div class="danger-icon">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <polyline points="3 6 5 6 21 6"/>
+          <path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/>
+          <path d="M10 11v6"/><path d="M14 11v6"/>
+          <path d="M9 6V4a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2"/>
+        </svg>
+      </div>
+
+      <div class="danger-title">This cannot be undone</div>
+      <div class="danger-desc">
+        All asset records and scan history will be <strong>permanently deleted</strong>.
+        This is intended for starting a completely fresh tracking period.
+      </div>
+
+      <div class="what-deleted">
+        <ul>
+          <li>All assets and their details</li>
+          <li>All scan events and checkout history</li>
+          <li>All uploaded asset photos</li>
+        </ul>
+      </div>
+
+      <div class="what-kept">
+        <ul>
+          <li>Manager PIN</li>
+          <li>Asset types / categories</li>
+        </ul>
+      </div>
+
+      <div class="confirm-label">Type RESET to confirm</div>
+      <input
+        class="confirm-input"
+        id="confirm-input"
+        type="text"
+        placeholder="RESET"
+        autocomplete="off"
+        autocorrect="off"
+        autocapitalize="characters"
+        spellcheck="false"
+      >
+
+      <div class="btn-row">
+        <a href="/dashboard" class="btn btn-cancel">Cancel</a>
+        <button class="btn btn-danger" id="btn-reset" disabled>
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="3 6 5 6 21 6"/>
+            <path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/>
+          </svg>
+          Delete All Data
+        </button>
+      </div>
+    </div>
+
+    <!-- Success card (shown after reset) -->
+    <div class="success-card" id="success-card">
+      <div class="success-icon-wrap">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+          <polyline points="20 6 9 17 4 12"/>
+        </svg>
+      </div>
+      <div class="success-title">All data deleted</div>
+      <div class="success-sub">Assets and scan history have been wiped. Asset types and your PIN are unchanged.</div>
+      <a href="/manager/assets/add" class="btn btn-danger" style="display:inline-flex;margin:0 auto;">
+        Add your first asset
+      </a>
+    </div>
+
+  </div>
+
+  <script>
+    // Manager nav IIFE
+    (async () => {
+      const LOCK = `<svg width="12" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>`;
+      const CHEV = `<svg width="9" height="5" viewBox="0 0 9 5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M1 1l3.5 3L8 1"/></svg>`;
+      const ICONS = {
+        add:     `<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="3"/><line x1="12" y1="8" x2="12" y2="16"/><line x1="8" y1="12" x2="16" y2="12"/></svg>`,
+        types:   `<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>`,
+        archive: `<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="21 8 21 21 3 21 3 8"/><rect x="1" y="3" width="22" height="5"/><line x1="10" y1="12" x2="14" y2="12"/></svg>`,
+        key:     `<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="7.5" cy="15.5" r="5.5"/><path d="M21 2l-9.6 9.6"/><path d="M15.5 7.5l3 3L22 7l-3-3"/></svg>`,
+        lock:    `<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>`,
+        reset:   `<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/><path d="M10 11v6"/><path d="M14 11v6"/><path d="M9 6V4a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2"/></svg>`,
+      };
+      const wrap = document.getElementById('manager-nav');
+      if (!wrap) return;
+      let unlocked = false;
+      try { unlocked = (await fetch('/api/session').then(r => r.json())).managerUnlocked; } catch {}
+      if (!unlocked) {
+        const next = encodeURIComponent(location.pathname);
+        wrap.innerHTML = `<a href="/manager/login?next=${next}" class="mgr-pill">${LOCK} Manager</a>`;
+        return;
+      }
+      const p = location.pathname;
+      const isActive = h => (h.includes('/assets') ? p.startsWith('/manager/assets') : p === h) ? ' mgr-item-active' : '';
+      const nav = (h, label, desc, icon, delay) =>
+        `<a href="${h}" class="mgr-item${isActive(h)}" style="--mgr-delay:${delay}s">
+          <span class="mgr-item-icon">${icon}</span>
+          <span class="mgr-item-body">
+            <span class="mgr-item-label">${label}</span>
+            <span class="mgr-item-desc">${desc}</span>
+          </span>
+        </a>`;
+      wrap.innerHTML = `
+        <button class="mgr-pill mgr-pill-active" id="mgr-btn">${LOCK} Manager ${CHEV}</button>
+        <div class="mgr-menu" id="mgr-menu">
+          <div class="mgr-header">
+            <span class="mgr-header-label">Manager</span>
+            <span class="mgr-header-status"><span class="mgr-status-dot"></span>Unlocked</span>
+          </div>
+          ${nav('/manager/assets/add', 'Add Asset',   'Register a new asset',      ICONS.add,     0.04)}
+          ${nav('/manager/types',      'Asset Types',  'Manage asset categories',   ICONS.types,   0.08)}
+          ${nav('/manager/retired',    'Retired',      'Decommissioned assets',     ICONS.archive, 0.12)}
+          <div class="mgr-divider"></div>
+          ${nav('/manager/change-pin', 'Change PIN',   'Update manager PIN',        ICONS.key,     0.16)}
+          ${nav('/manager/reset',      'Reset Data',   'Wipe all assets & history', ICONS.reset,   0.20)}
+          <button class="mgr-item mgr-lock-btn" id="mgr-lock" style="--mgr-delay:0.24s">
+            <span class="mgr-item-icon">${ICONS.lock}</span>
+            <span class="mgr-item-body">
+              <span class="mgr-item-label">Lock</span>
+              <span class="mgr-item-desc">End manager session</span>
+            </span>
+          </button>
+        </div>`;
+      const btn  = document.getElementById('mgr-btn');
+      const menu = document.getElementById('mgr-menu');
+      btn.addEventListener('click', e => { e.stopPropagation(); menu.classList.toggle('mgr-open'); });
+      document.addEventListener('click', () => menu.classList.remove('mgr-open'));
+      document.getElementById('mgr-lock').addEventListener('click', async () => {
+        await fetch('/manager/lock', { method: 'POST' });
+        location.href = '/dashboard';
+      });
+    })();
+
+    // Reset logic
+    const input   = document.getElementById('confirm-input');
+    const btnReset = document.getElementById('btn-reset');
+
+    input.addEventListener('input', () => {
+      btnReset.disabled = input.value.trim().toUpperCase() !== 'RESET';
+    });
+
+    btnReset.addEventListener('click', async () => {
+      if (input.value.trim().toUpperCase() !== 'RESET') return;
+      btnReset.disabled = true;
+      btnReset.textContent = 'Deleting…';
+      try {
+        const res = await fetch('/manager/reset', { method: 'POST' });
+        if (!res.ok) throw new Error();
+        document.getElementById('danger-card').style.display  = 'none';
+        document.getElementById('success-card').style.display = 'block';
+      } catch {
+        btnReset.disabled = false;
+        btnReset.textContent = 'Delete All Data';
+        alert('Something went wrong. Please try again.');
+      }
+    });
+  </script>
+</body>
+</html>

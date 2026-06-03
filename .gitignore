@@ -1,0 +1,19 @@
+node_modules/
+data/*.db
+data/*.db-shm
+data/*.db-wal
+public/uploads/
+backups/
+.env
+*.log
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Private/agent workflow material excluded from the public portfolio repo
+.agent/
+.agents/
+.claude/
+docs/
+REVIEW-*.md
+skills-lock.json

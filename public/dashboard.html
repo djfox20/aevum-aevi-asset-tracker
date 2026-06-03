@@ -1,0 +1,1404 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#e11f23">
+  <title>Dashboard · Aevum Aevi</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --bg:      #0d0d0f;
+      --surface: #17171b;
+      --border:  #2e2e38;
+      --text:    #f0f0f5;
+      --muted:   #78788c;
+      --green:   #34d399;
+      --orange:  #fb923c;
+      --red:     #f87171;
+      --blue:    #60a5fa;
+      --amber:   #f59e0b;
+      --primary: #e11f23;
+      --radius:  14px;
+    }
+
+    html, body {
+      min-height: 100%;
+      background: var(--bg);
+      color: var(--text);
+      font-family: 'Outfit', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* ── Brand accent bar ─────────────────────────────────── */
+    .brand-bar {
+      height: 4px;
+      background: var(--primary);
+    }
+
+    /* ── Layout ───────────────────────────────────────────── */
+    .page {
+      max-width: 1400px;
+      margin: 0 auto;
+      padding: 32px 24px 56px;
+    }
+
+    /* ── Header ───────────────────────────────────────────── */
+    header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      padding: 20px 24px;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 0;
+    }
+
+    .header-left {
+      display: flex;
+      align-items: center;
+      gap: 22px;
+      min-width: 0;
+    }
+
+    .wordmark {
+      font-size: 15px;
+      font-weight: 700;
+      letter-spacing: 0.02em;
+      color: var(--text);
+      white-space: nowrap;
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      text-decoration: none;
+    }
+
+    .wordmark-mark {
+      width: 26px;
+      height: 26px;
+      background: var(--primary);
+      border-radius: 7px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    nav { display: flex; gap: 2px; }
+
+    .nav-link {
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--muted);
+      text-decoration: none;
+      padding: 6px 11px;
+      border-radius: 8px;
+      transition: color 0.15s, background 0.15s;
+    }
+
+    .nav-link:hover { color: var(--text); background: rgba(255,255,255,0.06); }
+    .nav-link.active { color: var(--text); background: rgba(255,255,255,0.08); font-weight: 600; box-shadow: inset 0 -2px 0 var(--primary); }
+
+    .header-right { display: flex; align-items: center; gap: 12px; flex-shrink: 0; }
+
+    .last-updated {
+      font-size: 12px;
+      color: var(--muted);
+      white-space: nowrap;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .live-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--green);
+      flex-shrink: 0;
+      animation: pulse-live 3s ease-in-out infinite;
+    }
+
+    @keyframes pulse-live {
+      0%, 100% { opacity: 1; }
+      50%       { opacity: 0.35; }
+    }
+
+    /* ── Compact summary bar ────────────────────────────────── */
+    .summary-bar {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+      margin-bottom: 12px;
+      padding: 12px 16px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      animation: fade-up 0.3s ease both;
+    }
+
+    .summary-stat {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 14px;
+      font-weight: 600;
+      padding: 4px 12px;
+      border-radius: 100px;
+      white-space: nowrap;
+    }
+
+    .summary-stat .stat-num {
+      font-weight: 800;
+      font-size: 16px;
+    }
+
+    .summary-stat.stat-total {
+      color: var(--text);
+    }
+
+    .summary-stat.stat-avail {
+      background: rgba(52, 211, 153, 0.08);
+      color: var(--green);
+    }
+
+    .summary-stat.stat-out {
+      background: rgba(251, 146, 60, 0.08);
+      color: var(--orange);
+    }
+
+    .summary-sep {
+      width: 1px;
+      height: 18px;
+      background: var(--border);
+      flex-shrink: 0;
+    }
+
+    /* ── Overdue alert banner ─────────────────────────────── */
+    .overdue-banner {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      padding: 16px 20px;
+      background: #b91c1c;
+      border-radius: var(--radius);
+      margin-bottom: 16px;
+      animation: fade-up 0.25s ease both;
+    }
+
+    .overdue-banner-icon {
+      font-size: 22px;
+      line-height: 1;
+      flex-shrink: 0;
+    }
+
+    .overdue-banner-text {
+      font-size: 20px;
+      font-weight: 800;
+      color: #fff;
+      letter-spacing: -0.01em;
+    }
+
+    .overdue-banner[hidden] { display: none; }
+
+    /* ── Global search box ────────────────────────────────── */
+    .global-search-wrap {
+      margin-bottom: 20px;
+    }
+
+    .global-search-input {
+      width: 100%;
+      padding: 11px 16px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      color: var(--text);
+      font-family: inherit;
+      font-size: 14px;
+      outline: none;
+      transition: border-color 0.15s;
+    }
+
+    .global-search-input:focus {
+      border-color: rgba(255,255,255,0.2);
+    }
+
+    .global-search-input::placeholder {
+      color: var(--muted);
+    }
+
+    /* ── Section heading rows ─────────────────────────────── */
+    .section-header-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .section-heading {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+
+    /* Count badge beside section heading */
+    .section-count {
+      display: inline-flex;
+      align-items: center;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 100px;
+      white-space: nowrap;
+      border: 1px solid transparent;
+    }
+
+    .section-count.orange-count {
+      background: rgba(251, 146, 60, 0.1);
+      color: var(--orange);
+      border-color: rgba(251, 146, 60, 0.22);
+    }
+
+    .section-count.overdue-count {
+      background: rgba(248, 113, 113, 0.1);
+      color: var(--red);
+      border-color: rgba(248, 113, 113, 0.22);
+    }
+
+    .section-count.neutral-count {
+      background: rgba(255, 255, 255, 0.05);
+      color: var(--muted);
+      border-color: var(--border);
+    }
+
+    /* ── Currently Out section ────────────────────────────── */
+    .out-section { margin-bottom: 36px; }
+
+    .out-list {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+      gap: 12px;
+    }
+
+    /* ── Out card tiles ───────────────────────────────────── */
+    .out-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-left: 3px solid var(--orange);
+      border-radius: var(--radius);
+      padding: 16px 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      transition: transform 0.12s ease, box-shadow 0.15s ease;
+    }
+
+    .out-card:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.2);
+    }
+
+    .out-card.is-overdue {
+      border-left-color: var(--red);
+      background: rgba(185, 28, 28, 0.025);
+    }
+
+    .out-card.is-due-today {
+      border-left-color: var(--amber);
+      background: rgba(245, 158, 11, 0.025);
+    }
+
+    .out-tile-top {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .out-tile-title-link {
+      flex: 1;
+      min-width: 0;
+      text-decoration: none;
+      color: inherit;
+      display: block;
+    }
+
+    a.out-tile-title-link:hover .out-tile-name {
+      text-decoration: underline;
+      text-decoration-color: rgba(80, 80, 80, 0.4);
+    }
+
+    .out-tile-name {
+      font-size: 16px;
+      font-weight: 700;
+      line-height: 1.25;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .out-tile-type {
+      font-size: 12px;
+      color: var(--muted);
+      margin-top: 3px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .out-tile-divider {
+      height: 1px;
+      background: var(--border);
+    }
+
+    .out-tile-bottom {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .out-tile-person {
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--text);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .out-tile-meta {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      flex-wrap: wrap;
+    }
+
+    .out-tile-meta-item {
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    .out-tile-job {
+      font-family: 'SF Mono', 'Fira Code', ui-monospace, monospace;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--orange);
+    }
+
+    .out-tile-sep {
+      font-size: 10px;
+      color: var(--muted);
+      opacity: 0.4;
+    }
+
+    .out-overdue-badge {
+      display: inline-flex;
+      align-items: center;
+      background: rgba(185, 28, 28, 0.1);
+      color: var(--red);
+      font-size: 10px;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 100px;
+      border: 1px solid rgba(185, 28, 28, 0.22);
+      width: fit-content;
+      margin-top: 2px;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+    }
+
+    .out-due-today-badge {
+      display: inline-flex;
+      align-items: center;
+      background: rgba(245, 158, 11, 0.1);
+      color: var(--amber);
+      font-size: 10px;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 100px;
+      border: 1px solid rgba(245, 158, 11, 0.25);
+      width: fit-content;
+      margin-top: 2px;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+    }
+
+    .out-gear {
+      flex-shrink: 0;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 30px;
+      height: 30px;
+      border-radius: 7px;
+      color: var(--muted);
+      text-decoration: none;
+      font-size: 14px;
+      transition: background 0.1s, color 0.15s;
+    }
+
+    .out-gear:hover { background: rgba(0,0,0,0.06); color: var(--text); }
+
+    /* ── All-clear state ──────────────────────────────────── */
+    .all-clear {
+      background: rgba(52, 211, 153, 0.04);
+      border: 1px solid rgba(52, 211, 153, 0.15);
+      border-radius: var(--radius);
+      padding: 40px 24px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+      text-align: center;
+    }
+
+    .all-clear-icon {
+      width: 48px;
+      height: 48px;
+      border-radius: 50%;
+      background: rgba(52, 211, 153, 0.1);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--green);
+      font-size: 22px;
+      font-weight: 700;
+      line-height: 1;
+      margin-bottom: 4px;
+    }
+
+    .all-clear-text {
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--green);
+    }
+
+    .all-clear-sub {
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    /* ── All Assets collapsible ───────────────────────────── */
+    .all-assets-section { margin-bottom: 28px; }
+
+    details.all-assets > summary {
+      list-style: none;
+      cursor: pointer;
+      user-select: none;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 4px 0;
+    }
+
+    details.all-assets > summary::-webkit-details-marker { display: none; }
+    details.all-assets > summary .section-heading { margin-bottom: 0; }
+
+    .summary-chevron {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 16px;
+      height: 16px;
+      color: var(--muted);
+      transition: transform 0.18s;
+      flex-shrink: 0;
+    }
+
+    details.all-assets[open] > summary .summary-chevron {
+      transform: rotate(90deg);
+    }
+
+    .assets-list {
+      margin-top: 12px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow: hidden;
+    }
+
+    .asset-row {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 14px 18px;
+      border-bottom: 1px solid var(--border);
+      transition: background 0.1s;
+    }
+
+    .asset-row:last-child { border-bottom: none; }
+    .asset-row:hover { background: rgba(255,255,255,0.025); }
+
+    .asset-row-main { flex: 1; min-width: 0; }
+
+    .asset-row-name {
+      font-size: 14px;
+      font-weight: 600;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .asset-row-link { text-decoration: none; color: inherit; }
+    .asset-row-link:hover .asset-row-name { text-decoration: underline; text-decoration-color: rgba(49,49,49,0.35); }
+
+    .asset-row-meta {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-top: 3px;
+      flex-wrap: wrap;
+    }
+
+    .asset-row-type { font-size: 12px; color: var(--muted); }
+
+    .asset-row-tag {
+      font-size: 11px;
+      color: var(--muted);
+      font-family: 'SF Mono', 'Fira Code', monospace;
+      opacity: 0.6;
+    }
+
+    .asset-row-right {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+
+    /* ── Status badge ─────────────────────────────────────── */
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 10px 4px 8px;
+      border-radius: 100px;
+      font-size: 12px;
+      font-weight: 600;
+      white-space: nowrap;
+    }
+
+    .badge-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      flex-shrink: 0;
+    }
+
+    .badge.available {
+      background: rgba(52, 211, 153, 0.1);
+      color: var(--green);
+    }
+    .badge.available .badge-dot {
+      background: var(--green);
+      box-shadow: 0 0 6px var(--green);
+    }
+
+    .badge.checked-out {
+      background: rgba(251, 146, 60, 0.1);
+      color: var(--orange);
+    }
+    .badge.checked-out .badge-dot { background: var(--orange); }
+
+    /* ── Gear link ────────────────────────────────────────── */
+    .gear-link {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 30px;
+      height: 30px;
+      border-radius: 7px;
+      color: var(--muted);
+      text-decoration: none;
+      font-size: 15px;
+      transition: background 0.1s, color 0.15s;
+    }
+
+    .gear-link:hover { background: rgba(255,255,255,0.07); color: var(--text); }
+
+    /* ── Skeleton loading ─────────────────────────────────── */
+    .skeleton-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+      gap: 12px;
+    }
+
+    .skeleton-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-left: 3px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px 18px;
+    }
+
+    .skeleton-line {
+      border-radius: 5px;
+      background: linear-gradient(
+        90deg,
+        var(--border) 0%,
+        rgba(255, 255, 255, 0.07) 50%,
+        var(--border) 100%
+      );
+      background-size: 300% 100%;
+      animation: shimmer 1.8s ease-in-out infinite;
+    }
+
+    @keyframes shimmer {
+      0%   { background-position: 100% 0; }
+      100% { background-position: -100% 0; }
+    }
+
+    /* Legacy spinner (used in All Assets initial load) */
+    .loading-state {
+      padding: 40px 24px;
+      text-align: center;
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    .spinner {
+      display: inline-block;
+      width: 20px;
+      height: 20px;
+      border: 2px solid var(--border);
+      border-top-color: var(--blue);
+      border-radius: 50%;
+      animation: spin 0.7s linear infinite;
+      margin-bottom: 10px;
+    }
+
+    @keyframes spin { to { transform: rotate(360deg); } }
+
+    /* ── Category filter pills ────────────────────────────── */
+    .cat-pills {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+      margin-bottom: 16px;
+    }
+
+    .cat-pill {
+      display: inline-flex;
+      align-items: center;
+      font-size: 12px;
+      font-weight: 600;
+      padding: 5px 12px;
+      border-radius: 100px;
+      border: 1px solid var(--border);
+      background: none;
+      color: var(--muted);
+      cursor: pointer;
+      font-family: inherit;
+      transition: color 0.13s, border-color 0.13s, background 0.13s;
+      min-height: 30px;
+    }
+
+    .cat-pill:hover { color: var(--text); border-color: #3e3e50; background: rgba(255,255,255,0.04); }
+    .cat-pill.active { color: var(--text); background: rgba(255,255,255,0.09); border-color: #3e3e50; }
+
+    /* ── Show more/fewer button ───────────────────────────── */
+    .show-toggle-btn {
+      display: block;
+      width: 100%;
+      padding: 12px;
+      margin-top: 8px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      color: var(--muted);
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      text-align: center;
+      font-family: inherit;
+      transition: background 0.1s, color 0.1s;
+    }
+    .show-toggle-btn:hover { background: rgba(255,255,255,0.04); color: var(--text); }
+
+    /* ── Manager nav pill + dropdown ──────────────────────── */
+    #manager-nav { position: relative; flex-shrink: 0; }
+
+    .mgr-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--muted);
+      background: none;
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      padding: 6px 11px;
+      cursor: pointer;
+      text-decoration: none;
+      white-space: nowrap;
+      transition: color 0.15s, border-color 0.15s, background 0.15s;
+    }
+    .mgr-pill:hover,
+    .mgr-pill-active { color: var(--text); border-color: #3e3e50; }
+
+    .mgr-menu {
+      position: absolute;
+      top: calc(100% + 10px);
+      right: 0;
+      background: #1c1c22;
+      border: 1px solid rgba(255,255,255,0.07);
+      border-radius: 14px;
+      padding: 6px;
+      min-width: 242px;
+      z-index: 50;
+      box-shadow: 0 16px 48px rgba(0,0,0,0.55), 0 0 0 1px rgba(255,255,255,0.03);
+      opacity: 0;
+      pointer-events: none;
+      transform: translateY(-6px) scale(0.97);
+      transform-origin: top right;
+      transition: opacity 0.15s ease, transform 0.15s ease;
+    }
+    .mgr-menu.mgr-open { opacity: 1; pointer-events: auto; transform: translateY(0) scale(1); }
+
+    .mgr-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 8px 10px 9px;
+      border-bottom: 1px solid rgba(255,255,255,0.06);
+      margin-bottom: 4px;
+    }
+    .mgr-header-label {
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.11em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+    .mgr-header-status {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 10px;
+      font-weight: 600;
+      color: var(--green);
+    }
+    .mgr-status-dot {
+      width: 5px;
+      height: 5px;
+      border-radius: 50%;
+      background: var(--green);
+      box-shadow: 0 0 6px var(--green);
+    }
+
+    .mgr-item {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      width: 100%;
+      padding: 7px 8px;
+      color: var(--text);
+      text-decoration: none;
+      border: none;
+      background: none;
+      border-radius: 9px;
+      cursor: pointer;
+      text-align: left;
+      font-family: inherit;
+      transition: background 0.1s;
+    }
+    .mgr-item:hover { background: rgba(255,255,255,0.06); }
+    .mgr-item-active {
+      background: rgba(225,31,35,0.07);
+      box-shadow: inset 3px 0 0 var(--primary);
+    }
+    .mgr-item-active:hover { background: rgba(225,31,35,0.10); }
+
+    .mgr-item-icon {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 30px;
+      height: 30px;
+      border-radius: 7px;
+      background: rgba(255,255,255,0.05);
+      border: 1px solid rgba(255,255,255,0.08);
+      flex-shrink: 0;
+      color: var(--muted);
+      transition: background 0.1s, border-color 0.1s, color 0.1s;
+    }
+    .mgr-item:hover .mgr-item-icon {
+      background: rgba(255,255,255,0.09);
+      border-color: rgba(255,255,255,0.14);
+      color: var(--text);
+    }
+    .mgr-item-active .mgr-item-icon {
+      background: rgba(225,31,35,0.14);
+      border-color: rgba(225,31,35,0.24);
+      color: var(--primary);
+    }
+
+    .mgr-item-body {
+      display: flex;
+      flex-direction: column;
+      gap: 1px;
+      min-width: 0;
+      flex: 1;
+    }
+    .mgr-item-label { font-weight: 600; font-size: 13px; }
+    .mgr-item-desc  { font-size: 11px; color: var(--muted); }
+    .mgr-divider    { height: 1px; background: rgba(255,255,255,0.06); margin: 4px 0; }
+
+    .mgr-lock-btn .mgr-item-icon {
+      background: rgba(248,113,113,0.07);
+      border-color: rgba(248,113,113,0.14);
+      color: var(--red);
+    }
+    .mgr-lock-btn:hover { background: rgba(248,113,113,0.06); }
+    .mgr-lock-btn:hover .mgr-item-icon {
+      background: rgba(248,113,113,0.14);
+      border-color: rgba(248,113,113,0.28);
+      color: var(--red);
+    }
+
+    @keyframes mgr-item-in {
+      from { opacity: 0; transform: translateY(5px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+    .mgr-menu.mgr-open .mgr-item {
+      animation: mgr-item-in 0.22s ease both;
+      animation-delay: var(--mgr-delay, 0s);
+    }
+
+    /* ── Entrance animation ───────────────────────────────── */
+    @keyframes fade-up {
+      from { opacity: 0; transform: translateY(10px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    /* ── Responsive ───────────────────────────────────────── */
+    @media (max-width: 600px) {
+      .page { padding: 20px 14px 44px; }
+      header { padding: 14px 14px; gap: 10px; }
+      .wordmark { display: none; }
+      .last-updated { display: none; }
+      .summary-bar { padding: 10px 12px; margin-bottom: 10px; }
+      .summary-stat { font-size: 13px; padding: 3px 8px; }
+      .summary-stat .stat-num { font-size: 14px; }
+      .overdue-banner { padding: 13px 16px; }
+      .overdue-banner-text { font-size: 17px; }
+      .out-list { grid-template-columns: 1fr; gap: 8px; }
+      .out-card { padding: 12px 14px; }
+      .badge { font-size: 11px; padding: 3px 8px 3px 7px; }
+      .all-clear { padding: 28px 16px; }
+      .all-clear-text { font-size: 14px; }
+    }
+
+    @media (min-width: 480px) and (max-width: 700px) {
+      .out-list { grid-template-columns: repeat(2, 1fr); }
+    }
+  </style>
+  <link rel="stylesheet" href="/site-theme.css">
+</head>
+<body>
+  <div class="brand-bar"></div>
+  <header>
+    <div class="header-left">
+      <div class="wordmark">
+        <div class="wordmark-mark">
+          <svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="white" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="1.5" y="5" width="11" height="7.5" rx="1.5"/>
+            <path d="M4.5 5V3.5a2.5 2.5 0 0 1 5 0V5"/>
+          </svg>
+        </div>
+        Aevum Aevi
+      </div>
+      <nav>
+        <a href="/dashboard" class="nav-link active">Dashboard</a>
+        <a href="/activity"  class="nav-link">Activity</a>
+        <a href="/report"    class="nav-link">Report</a>
+      </nav>
+    </div>
+    <div class="header-right">
+      <span class="last-updated" id="last-updated"></span>
+      <div id="manager-nav"></div>
+    </div>
+  </header>
+  <div class="page">
+
+    <!-- 1. Summary bar — first thing the manager sees -->
+    <div class="summary-bar">
+      <span class="summary-stat stat-total"><span class="stat-num" id="stat-total">—</span> total</span>
+      <span class="summary-sep"></span>
+      <span class="summary-stat stat-avail"><span class="stat-num" id="stat-available">—</span> available</span>
+      <span class="summary-sep"></span>
+      <span class="summary-stat stat-out"><span class="stat-num" id="stat-out">—</span> out</span>
+    </div>
+
+    <!-- 2. Overdue alert banner (hidden when count is 0) -->
+    <div class="overdue-banner" id="overdue-banner" hidden>
+      <span class="overdue-banner-icon">⚠</span>
+      <span class="overdue-banner-text" id="overdue-banner-text"></span>
+    </div>
+
+    <!-- 4. Global search — filters both Currently Out cards and All Assets list -->
+    <div class="global-search-wrap">
+      <input type="text" id="global-search" placeholder="Search assets…" autocomplete="off" class="global-search-input">
+    </div>
+
+    <!-- Category filter pills (built dynamically from asset types) -->
+    <div class="cat-pills" id="cat-pills" style="display:none"></div>
+
+    <!-- Currently Out (hero section — first thing the manager sees) -->
+    <div class="out-section">
+      <div class="section-header-row">
+        <div class="section-heading">Currently Out</div>
+        <span class="section-count orange-count" id="out-count" style="display:none"></span>
+      </div>
+      <div id="out-list">
+        <div class="skeleton-grid">
+          <div class="skeleton-card">
+            <div class="skeleton-line" style="height:13px;width:58%;margin-bottom:8px"></div>
+            <div class="skeleton-line" style="height:10px;width:36%;margin-bottom:18px"></div>
+            <div class="skeleton-line" style="height:1px;width:100%;margin-bottom:12px"></div>
+            <div class="skeleton-line" style="height:13px;width:72%;margin-bottom:6px"></div>
+            <div class="skeleton-line" style="height:10px;width:52%"></div>
+          </div>
+          <div class="skeleton-card">
+            <div class="skeleton-line" style="height:13px;width:64%;margin-bottom:8px"></div>
+            <div class="skeleton-line" style="height:10px;width:40%;margin-bottom:18px"></div>
+            <div class="skeleton-line" style="height:1px;width:100%;margin-bottom:12px"></div>
+            <div class="skeleton-line" style="height:13px;width:66%;margin-bottom:6px"></div>
+            <div class="skeleton-line" style="height:10px;width:48%"></div>
+          </div>
+          <div class="skeleton-card">
+            <div class="skeleton-line" style="height:13px;width:50%;margin-bottom:8px"></div>
+            <div class="skeleton-line" style="height:10px;width:34%;margin-bottom:18px"></div>
+            <div class="skeleton-line" style="height:1px;width:100%;margin-bottom:12px"></div>
+            <div class="skeleton-line" style="height:13px;width:78%;margin-bottom:6px"></div>
+            <div class="skeleton-line" style="height:10px;width:44%"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- All Assets (collapsed by default) -->
+    <div class="all-assets-section">
+      <details class="all-assets" id="all-assets-details">
+        <summary>
+          <span class="summary-chevron">
+            <svg width="7" height="11" viewBox="0 0 7 11" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M1.5 1l4 4.5-4 4.5"/>
+            </svg>
+          </span>
+          <span class="section-heading">All Assets</span>
+          <span class="section-count neutral-count" id="all-count" style="display:none"></span>
+        </summary>
+        <div class="assets-list" id="all-assets-list">
+          <div class="loading-state">
+            <div class="spinner"></div><br>Loading&hellip;
+          </div>
+        </div>
+      </details>
+    </div>
+
+  </div>
+
+  <script src="/js/utils.js"></script>
+  <script>
+    let allAssetsCache = [];
+    let isManagerCache = false;
+    // 5. Module-level flag to preserve "show all" state across auto-refreshes
+    let showAllExpanded = false;
+    let activeCat = 'all'; // active category filter
+
+    const GEAR = `<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>`;
+
+    async function load() {
+      try {
+        const [assetsRes, sessionRes] = await Promise.all([
+          fetch('/api/assets'),
+          fetch('/api/session'),
+        ]);
+        if (!assetsRes.ok) throw new Error('Failed to fetch assets');
+        const assets    = await assetsRes.json();
+        const session   = sessionRes.ok ? await sessionRes.json() : {};
+        const isManager = !!session.managerUnlocked;
+        render(assets, isManager);
+        // 7. Just show the live indicator — no timestamp
+        document.getElementById('last-updated').innerHTML =
+          `<span class="live-dot"></span>Live`;
+      } catch (_) {
+        document.getElementById('out-list').innerHTML =
+          '<div style="padding:32px;text-align:center;color:var(--muted);font-size:14px;">Could not load assets.</div>';
+      }
+    }
+
+    function fmtDateOnly(iso) {
+      if (!iso) return '';
+      const [y, m, d] = iso.slice(0, 10).split('-').map(Number);
+      return new Date(y, m - 1, d).toLocaleDateString(undefined, { day: 'numeric', month: 'short', year: 'numeric' });
+    }
+
+    function timeAgo(isoStr) {
+      if (!isoStr) return '';
+      const d = new Date(isoStr.endsWith('Z') ? isoStr : isoStr + 'Z');
+      const secs = Math.floor((Date.now() - d.getTime()) / 1000);
+      if (secs < 60)    return 'just now';
+      if (secs < 3600)  { const m = Math.floor(secs / 60);  return m + ' min ago'; }
+      if (secs < 86400) { const h = Math.floor(secs / 3600); return h + (h === 1 ? ' hour ago' : ' hours ago'); }
+      const days = Math.floor(secs / 86400);
+      return days === 1 ? '1 day ago' : days + ' days ago';
+    }
+
+    function typeLabel(asset) {
+      return [asset.type_name, asset.type_size].filter(Boolean).join(' · ') || null;
+    }
+
+    function buildOutCard(asset, isManager) {
+      const tl        = typeLabel(asset);
+      const isOverdue = !!(asset.expected_return && isDatePast(asset.expected_return));
+      const isDueToday = !isOverdue && !!(asset.expected_return && isDateToday(asset.expected_return));
+      const scanLink  = asset.tag_id ? `/scan/${encodeURIComponent(asset.tag_id)}` : null;
+      const gearHtml  = isManager
+        ? `<a href="/manager/assets/${esc(String(asset.id))}" class="out-gear" title="Manage asset" aria-label="Manage ${esc(asset.name)}">${GEAR}</a>`
+        : '';
+
+      const titleInner = `<div class="out-tile-name">${esc(asset.name)}</div>${tl ? `<div class="out-tile-type">${esc(tl)}</div>` : ''}`;
+      const titleEl    = scanLink
+        ? `<a href="${scanLink}" class="out-tile-title-link">${titleInner}</a>`
+        : `<div class="out-tile-title-link">${titleInner}</div>`;
+
+      const metaParts = [];
+      if (asset.job_number) metaParts.push(`<span class="out-tile-job">${esc(asset.job_number)}</span>`);
+      metaParts.push(`<span class="out-tile-meta-item">${timeAgo(asset.checked_out_at)}</span>`);
+      if (asset.expected_return && !isOverdue && !isDueToday) metaParts.push(`<span class="out-tile-meta-item">Due ${fmtDateOnly(asset.expected_return)}</span>`);
+
+      const cardClass = isOverdue ? ' is-overdue' : isDueToday ? ' is-due-today' : '';
+      const statusBadge = isOverdue
+        ? `<div class="out-overdue-badge">⚠ Overdue</div>`
+        : isDueToday
+          ? `<div class="out-due-today-badge">Due Today</div>`
+          : '';
+
+      return `<div class="out-card${cardClass}">
+        <div class="out-tile-top">${titleEl}${gearHtml}</div>
+        <div class="out-tile-divider"></div>
+        <div class="out-tile-bottom">
+          <div class="out-tile-person">${asset.checked_out_by ? esc(asset.checked_out_by) : '<span style="opacity:.5">Unknown</span>'}</div>
+          <div class="out-tile-meta">${metaParts.join('<span class="out-tile-sep">·</span>')}</div>
+          ${statusBadge}
+        </div>
+      </div>`;
+    }
+
+    function render(assets, isManager) {
+      // Cache the FULL unfiltered list first
+      allAssetsCache = assets;
+      isManagerCache = isManager;
+
+      // ── Build category pills from FULL data ───────────────
+      const cats = [...new Set(assets.map(a => a.type_category).filter(Boolean))].sort();
+      const pillsEl = document.getElementById('cat-pills');
+      if (cats.length > 1) {
+        pillsEl.style.display = '';
+        pillsEl.innerHTML = `<button class="cat-pill${activeCat === 'all' ? ' active' : ''}" data-cat="all">All</button>`
+          + cats.map(c => `<button class="cat-pill${activeCat === c ? ' active' : ''}" data-cat="${esc(c)}">${esc(c)}</button>`).join('');
+      } else {
+        pillsEl.style.display = 'none';
+      }
+
+      // Apply category filter (on a copy — never mutate the cache)
+      let filtered = assets;
+      if (activeCat !== 'all') {
+        filtered = assets.filter(a => a.type_category === activeCat);
+      }
+
+      // Stats
+      const checkedOut = filtered.filter(a => a.status === 'checked-out');
+      document.getElementById('stat-total').textContent     = filtered.length;
+      document.getElementById('stat-available').textContent = filtered.filter(a => a.status === 'available').length;
+      document.getElementById('stat-out').textContent       = checkedOut.length;
+
+      // Section count badges
+      const overdueCount = checkedOut.filter(a =>
+        a.expected_return && isDatePast(a.expected_return)
+      ).length;
+
+      // 2. Overdue banner
+      const bannerEl = document.getElementById('overdue-banner');
+      const bannerTextEl = document.getElementById('overdue-banner-text');
+      if (overdueCount > 0) {
+        bannerTextEl.textContent = overdueCount === 1
+          ? '1 item overdue'
+          : `${overdueCount} items overdue`;
+        bannerEl.hidden = false;
+      } else {
+        bannerEl.hidden = true;
+      }
+
+      const outCountEl = document.getElementById('out-count');
+      if (checkedOut.length > 0) {
+        outCountEl.textContent = checkedOut.length + (overdueCount > 0 ? ` · ${overdueCount} overdue` : '');
+        outCountEl.className = `section-count ${overdueCount > 0 ? 'overdue-count' : 'orange-count'}`;
+        outCountEl.style.display = '';
+      } else {
+        outCountEl.style.display = 'none';
+      }
+
+      const allCountEl = document.getElementById('all-count');
+      allCountEl.textContent = filtered.length;
+      allCountEl.style.display = filtered.length > 0 ? '' : 'none';
+
+      // ── Currently Out ──────────────────────────────────────
+      const outEl = document.getElementById('out-list');
+      // Apply current search filter to out cards
+      const searchQ = document.getElementById('global-search').value.trim().toLowerCase();
+
+      if (checkedOut.length === 0) {
+        outEl.innerHTML = `
+          <div class="all-clear">
+            <div class="all-clear-icon">✓</div>
+            <div class="all-clear-text">All clear — everything accounted for</div>
+            <div class="all-clear-sub">No assets are currently checked out.</div>
+          </div>`;
+      } else {
+        // Sort: overdue first, then most recently checked out
+        const sorted = [...checkedOut].sort((a, b) => {
+          const aOD = !!(a.expected_return && isDatePast(a.expected_return));
+          const bOD = !!(b.expected_return && isDatePast(b.expected_return));
+          if (aOD !== bOD) return aOD ? -1 : 1;
+          const ta = a.checked_out_at ? new Date(a.checked_out_at.endsWith('Z') ? a.checked_out_at : a.checked_out_at + 'Z').getTime() : 0;
+          const tb = b.checked_out_at ? new Date(b.checked_out_at.endsWith('Z') ? b.checked_out_at : b.checked_out_at + 'Z').getTime() : 0;
+          return tb - ta;
+        });
+
+        // Apply search filter to out cards
+        const filtered = searchQ
+          ? sorted.filter(a =>
+              a.name.toLowerCase().includes(searchQ) ||
+              (a.checked_out_by && a.checked_out_by.toLowerCase().includes(searchQ)) ||
+              (a.job_number && a.job_number.toLowerCase().includes(searchQ)) ||
+              (a.type_name && a.type_name.toLowerCase().includes(searchQ))
+            )
+          : sorted;
+
+        const MAX_OUT_VISIBLE = 12;
+        // 5. Respect the showAllExpanded flag across refreshes
+        const visible = (showAllExpanded || filtered.length <= MAX_OUT_VISIBLE)
+          ? filtered
+          : filtered.slice(0, MAX_OUT_VISIBLE);
+        const hasMore = !showAllExpanded && filtered.length > MAX_OUT_VISIBLE;
+
+        let html = '<div class="out-list">' + visible.map(a => buildOutCard(a, isManager)).join('') + '</div>';
+
+        if (hasMore) {
+          html += `<button class="show-toggle-btn" id="show-all-btn">Show all ${filtered.length} checked-out items</button>`;
+        } else if (showAllExpanded && filtered.length > MAX_OUT_VISIBLE) {
+          html += `<button class="show-toggle-btn" id="show-fewer-btn">Show fewer</button>`;
+        }
+
+        outEl.innerHTML = html;
+
+        // Wire up show all / show fewer buttons
+        const showAllBtn = document.getElementById('show-all-btn');
+        if (showAllBtn) {
+          showAllBtn.addEventListener('click', () => {
+            showAllExpanded = true;
+            render(allAssetsCache, isManagerCache);
+          });
+        }
+        const showFewerBtn = document.getElementById('show-fewer-btn');
+        if (showFewerBtn) {
+          showFewerBtn.addEventListener('click', () => {
+            showAllExpanded = false;
+            render(allAssetsCache, isManagerCache);
+          });
+        }
+      }
+
+      // ── All Assets ────────────────────────────────────────
+      // Only render All Assets list if the details is open
+      if (document.getElementById('all-assets-details').open) {
+        renderAllAssets(searchQ || undefined);
+      }
+    }
+
+    function renderAllAssets(filter) {
+      const allEl = document.getElementById('all-assets-list');
+      let assets = allAssetsCache;
+      const isManager = isManagerCache;
+
+      // Apply category filter
+      if (activeCat !== 'all') {
+        assets = assets.filter(a => a.type_category === activeCat);
+      }
+
+      if (assets.length === 0) {
+        allEl.innerHTML = `<div style="padding:32px;text-align:center;color:var(--muted);font-size:14px;">
+          <div style="font-size:28px;margin-bottom:12px;">📦</div>
+          <div style="font-weight:600;margin-bottom:6px;">No assets registered yet</div>
+          <div>Use <strong>Manager → Add Asset</strong> to register your first asset.</div>
+        </div>`;
+        return;
+      }
+
+      // Filter by search term
+      let filtered = assets;
+      if (filter) {
+        const q = filter.toLowerCase();
+        filtered = assets.filter(a =>
+          a.name.toLowerCase().includes(q) ||
+          (a.tag_id && a.tag_id.toLowerCase().includes(q)) ||
+          (a.type_name && a.type_name.toLowerCase().includes(q)) ||
+          (a.checked_out_by && a.checked_out_by.toLowerCase().includes(q))
+        );
+      }
+
+      if (filtered.length === 0) {
+        allEl.innerHTML = '<div style="padding:24px;text-align:center;color:var(--muted);font-size:14px;">No matching assets.</div>';
+        return;
+      }
+
+      // Available first, then checked-out — each group sorted A→Z
+      const allSorted = [...filtered].sort((a, b) => {
+        if (a.status !== b.status) return a.status === 'available' ? -1 : 1;
+        return a.name.localeCompare(b.name);
+      });
+      allEl.innerHTML = allSorted.map(asset => {
+        const statusClass = asset.status === 'checked-out' ? 'checked-out' : 'available';
+        const statusLabel = asset.status === 'checked-out' ? 'Checked Out' : 'Available';
+        const tl = typeLabel(asset);
+        const gearHtml = isManager
+          ? `<a href="/manager/assets/${esc(String(asset.id))}" class="gear-link" title="Manage asset" aria-label="Manage ${esc(asset.name)}">${GEAR}</a>`
+          : '';
+        const scanHref = asset.tag_id ? `/scan/${encodeURIComponent(asset.tag_id)}` : null;
+        const mainEl    = scanHref ? `a href="${scanHref}" class="asset-row-main asset-row-link"` : `div class="asset-row-main"`;
+        const mainClose = scanHref ? 'a' : 'div';
+        return `<div class="asset-row">
+          <${mainEl}>
+            <div class="asset-row-name">${esc(asset.name)}</div>
+            <div class="asset-row-meta">
+              ${tl ? `<span class="asset-row-type">${esc(tl)}</span>` : ''}
+              ${asset.tag_id ? `<span class="asset-row-tag">${esc(asset.tag_id)}</span>` : ''}
+            </div>
+          </${mainClose}>
+          <div class="asset-row-right">
+            <span class="badge ${statusClass}">
+              <span class="badge-dot"></span>
+              ${statusLabel}
+            </span>
+            ${gearHtml}
+          </div>
+        </div>`;
+      }).join('');
+    }
+
+    // ── Manager nav ──────────────────────────────────────────────────────────
+    (async () => {
+      const LOCK = `<svg width="12" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>`;
+      const CHEV = `<svg width="9" height="5" viewBox="0 0 9 5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M1 1l3.5 3L8 1"/></svg>`;
+      const ICONS = {
+        add:     `<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="3"/><line x1="12" y1="8" x2="12" y2="16"/><line x1="8" y1="12" x2="16" y2="12"/></svg>`,
+        types:   `<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>`,
+        archive: `<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="21 8 21 21 3 21 3 8"/><rect x="1" y="3" width="22" height="5"/><line x1="10" y1="12" x2="14" y2="12"/></svg>`,
+        key:     `<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="7.5" cy="15.5" r="5.5"/><path d="M21 2l-9.6 9.6"/><path d="M15.5 7.5l3 3L22 7l-3-3"/></svg>`,
+        lock:    `<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>`,
+        reset:   `<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/><path d="M10 11v6"/><path d="M14 11v6"/><path d="M9 6V4a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2"/></svg>`,
+      };
+      const wrap = document.getElementById('manager-nav');
+      if (!wrap) return;
+      let unlocked = false;
+      try { unlocked = (await fetch('/api/session').then(r => r.json())).managerUnlocked; } catch {}
+      if (!unlocked) {
+        const next = encodeURIComponent(location.pathname);
+        wrap.innerHTML = `<a href="/manager/login?next=${next}" class="mgr-pill">${LOCK} Manager</a>`;
+        return;
+      }
+      const p = location.pathname;
+      const isActive = h => (h.includes('/assets') ? p.startsWith('/manager/assets') : p === h) ? ' mgr-item-active' : '';
+      const nav = (h, label, desc, icon, delay) =>
+        `<a href="${h}" class="mgr-item${isActive(h)}" style="--mgr-delay:${delay}s">
+          <span class="mgr-item-icon">${icon}</span>
+          <span class="mgr-item-body">
+            <span class="mgr-item-label">${label}</span>
+            <span class="mgr-item-desc">${desc}</span>
+          </span>
+        </a>`;
+      wrap.innerHTML = `
+        <button class="mgr-pill mgr-pill-active" id="mgr-btn">${LOCK} Manager ${CHEV}</button>
+        <div class="mgr-menu" id="mgr-menu">
+          <div class="mgr-header">
+            <span class="mgr-header-label">Manager</span>
+            <span class="mgr-header-status"><span class="mgr-status-dot"></span>Unlocked</span>
+          </div>
+          ${nav('/manager/assets/add', 'Add Asset',   'Register a new asset',    ICONS.add,     0.04)}
+          ${nav('/manager/types',      'Asset Types',  'Manage asset categories', ICONS.types,   0.08)}
+          ${nav('/manager/retired',    'Retired',      'Decommissioned assets',   ICONS.archive, 0.12)}
+          <div class="mgr-divider"></div>
+          ${nav('/manager/change-pin', 'Change PIN',   'Update manager PIN',        ICONS.key,     0.16)}
+          <button class="mgr-item mgr-lock-btn" id="mgr-lock" style="--mgr-delay:0.20s">
+            <span class="mgr-item-icon">${ICONS.lock}</span>
+            <span class="mgr-item-body">
+              <span class="mgr-item-label">Lock</span>
+              <span class="mgr-item-desc">End manager session</span>
+            </span>
+          </button>
+        </div>`;
+      const btn  = document.getElementById('mgr-btn');
+      const menu = document.getElementById('mgr-menu');
+      btn.addEventListener('click', e => { e.stopPropagation(); menu.classList.toggle('mgr-open'); });
+      document.addEventListener('click', () => menu.classList.remove('mgr-open'));
+      document.getElementById('mgr-lock').addEventListener('click', async () => {
+        await fetch('/manager/lock', { method: 'POST' });
+        location.href = '/dashboard';
+      });
+    })();
+
+    // Category filter pills
+    document.getElementById('cat-pills').addEventListener('click', e => {
+      const pill = e.target.closest('[data-cat]');
+      if (!pill) return;
+      activeCat = pill.dataset.cat;
+      if (allAssetsCache.length > 0) {
+        render(allAssetsCache, isManagerCache);
+      }
+    });
+
+    // Lazy-render All Assets on first open
+    document.getElementById('all-assets-details').addEventListener('toggle', function() {
+      if (this.open && allAssetsCache.length > 0) {
+        const q = document.getElementById('global-search').value.trim();
+        renderAllAssets(q || undefined);
+      }
+    });
+
+    // 4. Global search — filters Currently Out cards AND All Assets list simultaneously
+    {
+      let searchTimer = null;
+      document.getElementById('global-search').addEventListener('input', e => {
+        clearTimeout(searchTimer);
+        searchTimer = setTimeout(() => {
+          const q = e.target.value.trim();
+          // Re-render everything with the current filter
+          if (allAssetsCache.length > 0) {
+            render(allAssetsCache, isManagerCache);
+            // Auto-expand All Assets details if search has a value
+            const details = document.getElementById('all-assets-details');
+            if (q && !details.open) {
+              details.open = true;
+            }
+          }
+        }, 150);
+      });
+    }
+
+    load();
+    // 6. Reduced from 60s to 30s
+    setInterval(load, 30_000);
+  </script>
+</body>
+</html>
