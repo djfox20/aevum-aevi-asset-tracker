@@ -1,6 +1,6 @@
 # Aevum Aevi Asset Tracker
 
-AI-assisted learning prototype for NFC-style asset tracking.
+AI-assisted learning prototype for NFC asset tracking.
 
 Aevum Aevi is a small Express and SQLite web application for tracking shared tools and equipment. It was built as a practical software-learning project around a real operational problem: assets get checked out, moved, delayed, returned, retired, or lost, and teams need a simple way to see what happened.
 
