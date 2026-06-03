@@ -6,6 +6,8 @@ Aevum Aevi is a small Express and SQLite web application for tracking shared too
 
 This is a portfolio prototype, not a production SaaS product. It is included to show my exposure to web-app structure, routing, persistence, workflow design, security basics, and operational reporting.
 
+Live demo: <https://aevum-aevi.com>
+
 ## What It Does
 
 - Register assets with generated tag IDs.
@@ -99,7 +101,7 @@ This repository is a cleaned public version of a private learning project. It in
 ## Limitations
 
 - No full automated test suite yet.
-- No hosted public demo yet.
+- The hosted demo is for portfolio review only; do not enter real asset, client, or personal data.
 - The app uses a local SQLite database.
 - It is a learning prototype and should not be treated as production-ready without further security and QA work.
 
@@ -107,6 +109,6 @@ This repository is a cleaned public version of a private learning project. It in
 
 - Add a fuller test suite for routes and database operations.
 - Add CSRF protection for mutating browser actions.
-- Add a small public demo deployment.
+- Add a clearer demo data reset flow.
 - Improve mobile QA across devices.
 - Add screenshots and a short demo video.
